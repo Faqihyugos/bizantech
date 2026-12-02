@@ -1,6 +1,7 @@
 import rss from "@astrojs/rss";
 import { blog } from "../lib/markdoc/frontmatter.schema";
 import { readAll } from "../lib/markdoc/read";
+import { isPublishedPost } from "../lib/blog";
 import { SITE_TITLE, SITE_DESCRIPTION, SITE_URL } from "../config";
 
 export const get = async () => {
@@ -10,7 +11,7 @@ export const get = async () => {
   });
 
   const sortedPosts = posts
-    .filter((p) => p.frontmatter.draft !== true)
+    .filter((p) => isPublishedPost(p.frontmatter))
     .sort(
       (a, b) =>
         new Date(b.frontmatter.date).valueOf() -

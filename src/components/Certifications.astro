@@ -1,6 +1,7 @@
 ---
 import { readAll } from "../lib/markdoc/read";
 import { blog } from "../lib/markdoc/frontmatter.schema";
+import { isPublishedPost } from "../lib/blog";
 
 const CV_URL =
   "https://resmume.com/resume/ZmFxaWh5dWdvc0BnbWFpbC5jb206MjcxNzU=/";
@@ -47,7 +48,7 @@ const allPosts = await readAll({
 });
 
 const recentPosts = allPosts
-  .filter((p) => p.frontmatter.draft !== true)
+  .filter((p) => isPublishedPost(p.frontmatter))
   .sort(
     (a, b) =>
       new Date(b.frontmatter.date).valueOf() -
