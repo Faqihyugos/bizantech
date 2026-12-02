@@ -1,26 +1,26 @@
 ---
 /*
-  This is not a layout but just a component that's used in layouts.
+  Resolve theme before first paint to prevent flash of wrong palette.
+  Supports Light (Warm Archival Paper #F4F1EA) and Dark (Deep Forest Ink #111915).
 */
 ---
 
 <script is:inline>
-  // figure out user's preferred theme and set it as html class for tailwind before paint
   (function () {
     if (typeof window !== "undefined") {
       const isSystemColorSchemeDark = window.matchMedia(
         "(prefers-color-scheme: dark)"
       ).matches;
-      const storageTheme = sessionStorage.getItem("theme");
-      if (!storageTheme && isSystemColorSchemeDark) {
+      const storageTheme =
+        localStorage.getItem("theme") || sessionStorage.getItem("theme");
+      const metaTheme = document.head.querySelector('meta[name="theme-color"]');
+
+      if (storageTheme === "dark" || (!storageTheme && isSystemColorSchemeDark)) {
         document.documentElement.classList.add("dark");
-        document.head.children.namedItem("theme-color").content = "#0f172a";
-      } else if (storageTheme === "dark") {
-        document.documentElement.classList.add("dark");
-        document.head.children.namedItem("theme-color").content = "#0f172a";
+        if (metaTheme) metaTheme.setAttribute("content", "#111915");
       } else {
-        // we already server render light theme
-        document.head.children.namedItem("theme-color").content = "#ffffff";
+        document.documentElement.classList.remove("dark");
+        if (metaTheme) metaTheme.setAttribute("content", "#F4F1EA");
       }
     }
   })();

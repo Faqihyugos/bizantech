@@ -20,96 +20,122 @@ const sortedProjects = projects
 ---
 
 <PageLayout>
-  <PageMeta title={`Proyek | ${SITE_TITLE}`} slot="meta" />
-  <section slot="main" class="py-6">
-    <div class="mb-8">
-      <h1 class="text-3xl font-bold text-text-heading mb-2">
-        Proyek & Kode Sumber
+  <PageMeta
+    title={`Proyek | ${SITE_TITLE}`}
+    description="Koleksi aplikasi, repositori open source, dan arsitektur lab perangkat lunak milik Faqih Yugo Susilo."
+    slot="meta"
+  />
+  <section slot="main" class="pt-8 sm:pt-12 pb-6">
+    {/* Top Folio Bar */}
+    <div class="folio-bar">
+      <span class="text-text-muted">Proyek &amp; Kode Sumber / Arsip</span>
+      <span class="text-accent font-semibold">
+        {String(sortedProjects.length).padStart(2, "0")} Entri
+      </span>
+    </div>
+
+    <div class="mt-7 max-w-3xl">
+      <h1
+        class="font-heading font-bold text-text-heading tracking-[-0.03em] leading-[1.08]"
+        style="font-size: clamp(2rem, 4.5vw, 3.25rem);"
+      >
+        Proyek dan <em class="editorial-em text-accent">kode sumber</em> terbuka.
       </h1>
-      <p class="text-sm text-text-muted">
-        Koleksi aplikasi, repositori open source, dan modul perangkat lunak yang pernah saya bangun.
+      <p class="mt-4 text-base text-text-muted leading-relaxed">
+        Koleksi aplikasi web, repositori open source, dan modul infrastruktur
+        yang saya bangun serta dokumentasikan.
       </p>
     </div>
 
-    <div class="space-y-4">
-      {
-        sortedProjects.map((item) => {
-          const formattedDate = new Date(item.frontmatter.date).toLocaleDateString("id-ID", {
-            year: "numeric",
-            month: "short",
-          });
-          const isHttp = item.frontmatter.url.startsWith("http");
-          const isGithub = item.frontmatter.url.includes("github.com");
+    {
+      sortedProjects.length === 0 ? (
+        <div class="mt-10 p-8 border border-rule bg-surface">
+          <p class="font-mono text-xs text-accent font-semibold">Daftar Kosong</p>
+          <p class="mt-2 text-base font-semibold text-text-heading">
+            Belum ada entri proyek yang dipublikasikan.
+          </p>
+          <p class="mt-1 text-sm text-text-muted">
+            Lihat ringkasan pengalaman kerja di{" "}
+            <a href="/" class="text-accent">
+              halaman beranda
+            </a>
+            .
+          </p>
+        </div>
+      ) : (
+        <div class="mt-10 border-t-[1.5px] border-text-heading divide-y divide-rule border-b border-rule">
+          {sortedProjects.map((item, idx) => {
+            const formattedDate = new Date(
+              item.frontmatter.date
+            ).toLocaleDateString("id-ID", {
+              year: "numeric",
+              month: "short",
+            });
+            const isHttp = item.frontmatter.url.startsWith("http");
+            const isGithub = item.frontmatter.url.includes("github.com");
+            const indexLabel = String(idx + 1).padStart(2, "0");
 
-          return (
-            <article class="p-5 rounded-lg bg-bg-code/15 border border-border-code/70 hover:border-primary-blue/40 transition-colors">
-              <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1 mb-2">
-                <h2 class="text-lg font-bold text-text-heading">
-                  <a
-                    href={item.frontmatter.url}
-                    target={isHttp ? "_blank" : "_self"}
-                    rel={isHttp ? "noopener noreferrer" : undefined}
-                    class="unset hover:text-primary-blue inline-flex items-center gap-1.5 transition-colors"
+            return (
+              <article class="py-6 sm:py-7 grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8 items-start">
+                <div class="md:col-span-3 font-mono text-xs space-y-1">
+                  <p class="text-accent font-semibold">
+                    {indexLabel} / {isGithub ? "Repository" : isHttp ? "Platform" : "Dokumentasi"}
+                  </p>
+                  <time
+                    class="block text-text-muted"
+                    datetime={item.frontmatter.date.toISOString()}
                   >
-                    <span>{item.frontmatter.title}</span>
-                    {isHttp ? (
-                      <i class="fa-solid fa-up-right-from-square text-xs text-text-muted" aria-hidden="true" />
-                    ) : (
-                      <i class="fa-solid fa-arrow-right text-xs text-text-muted" aria-hidden="true" />
-                    )}
-                  </a>
-                </h2>
-                <time class="text-xs text-text-muted font-mono" datetime={item.frontmatter.date.toISOString()}>
-                  {formattedDate}
-                </time>
-              </div>
+                    {formattedDate}
+                  </time>
+                </div>
 
-              {item.frontmatter.description && (
-                <p class="text-sm text-text-body leading-relaxed mb-4">
-                  {item.frontmatter.description}
-                </p>
-              )}
+                <div class="md:col-span-9">
+                  <h2 class="text-lg sm:text-xl font-bold text-text-heading leading-snug">
+                    <a
+                      href={item.frontmatter.url}
+                      target={isHttp ? "_blank" : undefined}
+                      rel={isHttp ? "noopener noreferrer" : undefined}
+                      class="unset hover:text-accent transition-colors"
+                    >
+                      {item.frontmatter.title}
+                    </a>
+                  </h2>
 
-              <div class="flex flex-wrap items-center gap-3">
-                <a
-                  href={item.frontmatter.url}
-                  target={isHttp ? "_blank" : "_self"}
-                  rel={isHttp ? "noopener noreferrer" : undefined}
-                  class="unset text-xs font-medium text-primary-blue hover:underline inline-flex items-center gap-1.5"
-                >
-                  {isGithub ? (
-                    <>
-                      <i class="fa-brands fa-github text-sm" aria-hidden="true" />
-                      <span>Kunjungi Repository GitHub</span>
-                      <i class="fa-solid fa-up-right-from-square text-[10px]" aria-hidden="true" />
-                    </>
-                  ) : isHttp ? (
-                    <>
-                      <i class="fa-solid fa-arrow-up-right-from-square text-xs" aria-hidden="true" />
-                      <span>Kunjungi Platform / Course</span>
-                    </>
-                  ) : (
-                    <>
-                      <i class="fa-solid fa-book-open text-xs" aria-hidden="true" />
-                      <span>Baca Dokumentasi & Arsitektur Lengkap</span>
-                    </>
+                  {item.frontmatter.description && (
+                    <p class="mt-2 text-sm sm:text-base text-text-body leading-relaxed">
+                      {item.frontmatter.description}
+                    </p>
                   )}
-                </a>
 
-                {item.frontmatter.articleUrl && (
-                  <a
-                    href={item.frontmatter.articleUrl}
-                    class="unset text-xs font-medium text-text-muted hover:text-primary-blue hover:underline inline-flex items-center gap-1.5 border-l border-border-code/60 pl-3"
-                  >
-                    <i class="fa-solid fa-book-open text-xs" aria-hidden="true" />
-                    <span>Baca Artikel Pembahasan</span>
-                  </a>
-                )}
-              </div>
-            </article>
-          );
-        })
-      }
-    </div>
+                  <div class="mt-4 flex flex-wrap items-center gap-4 font-mono text-xs">
+                    <a
+                      href={item.frontmatter.url}
+                      target={isHttp ? "_blank" : undefined}
+                      rel={isHttp ? "noopener noreferrer" : undefined}
+                      class="unset min-h-[44px] px-4 inline-flex items-center bg-surface border border-rule text-text-heading hover:border-accent hover:text-accent font-semibold transition-colors"
+                    >
+                      {isGithub
+                        ? "Buka Repository GitHub"
+                        : isHttp
+                        ? "Kunjungi Platform"
+                        : "Baca Dokumentasi Arsitektur"}
+                    </a>
+
+                    {item.frontmatter.articleUrl && (
+                      <a
+                        href={item.frontmatter.articleUrl}
+                        class="unset min-h-[44px] inline-flex items-center text-accent hover:text-text-heading underline underline-offset-4 font-semibold"
+                      >
+                        Baca Artikel Pembahasan
+                      </a>
+                    )}
+                  </div>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+      )
+    }
   </section>
 </PageLayout>

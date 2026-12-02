@@ -1,163 +1,138 @@
 ---
 import { MY_NAME } from "../config";
-const CV_URL = "https://resmume.com/resume/ZmFxaWh5dWdvc0BnbWFpbC5jb206MjcxNzU=/";
+
+const CV_URL =
+  "https://resmume.com/resume/ZmFxaWh5dWdvc0BnbWFpbC5jb206MjcxNzU=/";
 ---
 
-<section class="mb-6 rounded-xl border border-border-code/80 bg-bg-body overflow-hidden shadow-sm">
-  {/* Header Cover Banner */}
-  <div class="relative w-full h-36 sm:h-44 bg-gradient-to-r from-[#071711] via-[#0d261c] to-[#071711] text-white p-4 sm:p-6 flex flex-col justify-between overflow-hidden">
-    {/* Tech matrix dot pattern */}
-    <div class="absolute inset-0 opacity-[0.14] bg-[radial-gradient(#bef265_1px,transparent_1px)] [background-size:16px_16px]"></div>
-    
-    <div class="relative z-10 flex items-center justify-between">
-      <div class="flex items-center gap-2 text-xs font-mono text-white drop-shadow-[0_1px_2px_rgba(0,0,0,0.9)]">
-        <i class="fa-solid fa-code text-[#bef265] text-sm"></i>
-        <span class="font-semibold tracking-wide text-white">faqihyugos.com</span>
-      </div>
-      
-      <div class="flex items-center gap-2 text-xs font-mono text-white bg-black/40 px-2.5 py-1 rounded-full border border-[#bef265]/30 shadow-sm drop-shadow-[0_1px_2px_rgba(0,0,0,0.9)]">
-        <span class="inline-block w-2 h-2 rounded-full bg-[#bef265] animate-pulse"></span>
-        <span class="font-medium text-white">Open for Opportunities</span>
-      </div>
-    </div>
-
-    <div class="relative z-10">
-      <h1 class="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-white mb-1 drop-shadow-[0_2px_4px_rgba(0,0,0,0.9)]">
-        Full-Stack <span class="text-[#bef265]">Engineer</span>
-      </h1>
-      <p class="text-xs sm:text-sm font-semibold text-white tracking-wide drop-shadow-[0_1px_3px_rgba(0,0,0,0.9)]">
-        Enterprise Applications, Systems Integration & Applied AI (RAG, LLM)
-      </p>
-      <p class="text-[11px] sm:text-xs text-[#e2fbd7] font-mono mt-1 font-semibold flex flex-wrap items-center gap-1.5 drop-shadow-[0_1px_2px_rgba(0,0,0,0.9)]">
-        <span>Laravel</span>
-        <span class="text-[#bef265]">•</span>
-        <span>ASP.NET Core</span>
-        <span class="text-[#bef265]">•</span>
-        <span>Python</span>
-        <span class="text-[#bef265]">•</span>
-        <span>RAG & Qdrant</span>
-        <span class="text-[#bef265]">•</span>
-        <span>Docker</span>
-      </p>
-    </div>
-
-    <div class="absolute right-4 bottom-4 hidden sm:flex items-center gap-3 text-white/90 text-lg drop-shadow-[0_1px_2px_rgba(0,0,0,0.9)]">
-      <i class="fa-brands fa-laravel hover:text-red-400 transition-colors" title="Laravel"></i>
-      <i class="fa-brands fa-python hover:text-yellow-400 transition-colors" title="Python"></i>
-      <i class="fa-brands fa-docker hover:text-[#bef265] transition-colors" title="Docker"></i>
-      <i class="fa-solid fa-database hover:text-[#bef265] transition-colors" title="PostgreSQL"></i>
-    </div>
+<section
+  aria-labelledby="hero-heading"
+  class="mt-6 sm:mt-8 bg-[#111915] dark:bg-[#18231D] text-[#F4F1EA] border border-[#2A352F] p-6 sm:p-10 lg:p-12"
+>
+  {/* Top Folio Bar */}
+  <div class="folio-bar-dark">
+    <span class="text-[#B5C0BA]">{MY_NAME} / Full-Stack Engineer</span>
+    <span class="text-[#F06449] font-semibold">01 / 06</span>
   </div>
 
-  {/* Profile Information Bar */}
-  <div class="p-5 sm:p-6">
-    <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4 mb-3">
-      <div>
-        <div class="flex items-center gap-2 mb-1">
-          <h2 class="text-2xl sm:text-3xl font-bold text-text-heading">
-            {MY_NAME}
-          </h2>
-          <span class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-[#bef265] text-slate-950 text-[10px] font-bold" title="Verified Profile">
-            <i class="fa-solid fa-check"></i>
-          </span>
-        </div>
+  {/* Display Headline */}
+  <div class="mt-7 sm:mt-9 max-w-4xl">
+    <h1
+      id="hero-heading"
+      class="font-heading font-bold text-[#F4F1EA] tracking-[-0.03em] leading-[1.08]"
+      style="font-size: clamp(2rem, 5vw, 3.625rem);"
+    >
+      Membangun sistem <em class="editorial-em text-[#F06449]">enterprise</em> dan
+      kecerdasan buatan terapan yang terukur.
+    </h1>
 
-        <p class="text-base sm:text-lg font-medium text-text-body leading-snug">
-          Full-Stack Engineer | Enterprise Applications & Applied AI
-        </p>
-      </div>
+    <p class="mt-5 text-base sm:text-lg text-[#B5C0BA] leading-[1.55] max-w-2xl">
+      Full-Stack Engineer dengan pengalaman 4 tahun merancang aplikasi instansi,
+      integrasi API lintas sistem, dan arsitektur AI (RAG, Qdrant, vLLM) di
+      lingkungan pemerintahan.
+    </p>
+  </div>
 
-      <div class="sm:text-right text-xs space-y-1 text-text-muted flex-shrink-0">
-        <div class="flex sm:justify-end items-center gap-1.5">
-          <i class="fa-solid fa-landmark text-primary-blue text-[13px]"></i>
-          <span class="font-medium text-text-body">Komisi Pemberantasan Korupsi (KPK RI)</span>
+  {/* Asymmetric Lower Grid: Metadata & Actions (left) + Flat Architecture SVG (right) */}
+  <div class="mt-8 pt-8 border-t border-[#2A352F] grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+    <div class="lg:col-span-6 flex flex-col justify-between gap-6">
+      <dl class="divide-y divide-[#2A352F] border-y border-[#2A352F] text-sm">
+        <div class="py-2.5 grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-3">
+          <dt class="sm:col-span-4 font-mono text-xs text-[#B5C0BA]">Instansi</dt>
+          <dd class="sm:col-span-8 text-[#F4F1EA] font-medium">
+            Komisi Pemberantasan Korupsi (KPK RI)
+          </dd>
         </div>
-        <div class="flex sm:justify-end items-center gap-1.5">
-          <i class="fa-solid fa-graduation-cap text-primary-blue text-[13px]"></i>
-          <span class="font-medium text-text-body">STMIK JAKARTA STI&K (S1 Sistem Informasi)</span>
+        <div class="py-2.5 grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-3">
+          <dt class="sm:col-span-4 font-mono text-xs text-[#B5C0BA]">Pendidikan</dt>
+          <dd class="sm:col-span-8 text-[#F4F1EA]">
+            STMIK JAKARTA STI&K (S1 Sistem Informasi)
+          </dd>
         </div>
+        <div class="py-2.5 grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-3">
+          <dt class="sm:col-span-4 font-mono text-xs text-[#B5C0BA]">Domisili</dt>
+          <dd class="sm:col-span-8 text-[#F4F1EA]">Jakarta Selatan, Indonesia</dd>
+        </div>
+        <div class="py-2.5 grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-3">
+          <dt class="sm:col-span-4 font-mono text-xs text-[#B5C0BA]">Kontak</dt>
+          <dd class="sm:col-span-8 text-[#F4F1EA] font-mono text-xs sm:text-[13px] flex flex-wrap gap-x-3 gap-y-1">
+            <a
+              href="mailto:faqihyugos@gmail.com"
+              class="unset text-[#F06449] hover:text-[#F4F1EA] underline underline-offset-4"
+            >
+              faqihyugos@gmail.com
+            </a>
+            <span class="text-[#B5C0BA]">+62 857-7828-1801</span>
+          </dd>
+        </div>
+      </dl>
+
+      <div class="flex flex-wrap items-center gap-3">
+        <a
+          href={CV_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="unset min-h-[44px] px-5 inline-flex items-center justify-center bg-[#F06449] text-[#111915] hover:bg-[#F4F1EA] active:opacity-90 font-semibold text-sm transition-colors"
+        >
+          Buka CV Resmi
+        </a>
+        <a
+          href="/projects"
+          class="unset min-h-[44px] px-4 inline-flex items-center justify-center border border-[#2A352F] bg-[#18231D] dark:bg-[#111915] text-[#F4F1EA] hover:border-[#F06449] text-sm font-medium transition-colors"
+        >
+          Lihat Proyek
+        </a>
+        <a
+          href="/blog"
+          class="unset min-h-[44px] px-4 inline-flex items-center justify-center border border-[#2A352F] bg-[#18231D] dark:bg-[#111915] text-[#F4F1EA] hover:border-[#F06449] text-sm font-medium transition-colors"
+        >
+          Baca Artikel
+        </a>
       </div>
     </div>
 
-    {/* Location & Contact Row */}
-    <div class="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs text-text-muted mb-4">
-      <span class="flex items-center gap-1">
-        <i class="fa-solid fa-location-dot text-primary-blue"></i>
-        Jakarta Selatan, Indonesia
-      </span>
-      <span>•</span>
-      <a
-        href="mailto:faqihyugos@gmail.com"
-        class="unset hover:text-primary-blue transition-colors flex items-center gap-1"
-      >
-        <i class="fa-solid fa-envelope text-primary-blue"></i>
-        <span>faqihyugos@gmail.com</span>
-      </a>
-      <span>•</span>
-      <span class="flex items-center gap-1">
-        <i class="fa-solid fa-phone text-primary-blue"></i>
-        <span>+62 857-7828-1801</span>
-      </span>
-      <span>•</span>
-      <a
-        href={CV_URL}
-        target="_blank"
-        rel="noopener noreferrer"
-        class="unset text-primary-blue font-semibold hover:underline inline-flex items-center gap-1"
-      >
-        <i class="fa-solid fa-file-pdf text-[11px]"></i>
-        <span>Lihat CV Online</span>
-      </a>
-    </div>
+    {/* Custom Flat-Line Vector Architecture Diagram (Slide 1 Identity Motif) */}
+    <div class="lg:col-span-6 bg-[#18231D] dark:bg-[#111915] border border-[#2A352F] p-4 sm:p-5">
+      <div class="flex items-center justify-between pb-3 mb-4 border-b border-[#2A352F] font-mono text-[11px]">
+        <span class="text-[#B5C0BA]">Skema Arsitektur / Fokus Kerja</span>
+        <span class="text-[#F06449]">Production Stack</span>
+      </div>
 
-    {/* Action buttons */}
-    <div class="flex flex-wrap items-center gap-2.5 pt-3 border-t border-border-code/40">
-      <a
-        href={CV_URL}
-        target="_blank"
-        rel="noopener noreferrer"
-        class="unset min-h-[44px] px-5 py-2 rounded-full font-bold text-sm bg-[#bef265] hover:bg-[#a3e635] text-slate-950 transition-colors inline-flex items-center gap-2 shadow-sm"
+      <svg
+        viewBox="0 0 460 226"
+        width="460"
+        height="226"
+        class="w-full h-auto block"
+        role="img"
+        aria-label="Diagram arsitektur tiga lapis: Aplikasi Web dan API (Laravel, ASP.NET Core, Express.js) terhubung ke lapisan AI dan Integrasi (Python RAG, Qdrant, vLLM, n8n), lalu ke lapisan Data dan Infrastruktur (PostgreSQL, Pentaho PDI, Docker dan K3s)."
       >
-        <i class="fa-solid fa-file-pdf text-sm"></i>
-        <span>Buka CV Lengkap</span>
-        <i class="fa-solid fa-arrow-up-right-from-square text-[11px]"></i>
-      </a>
+        {/* Layer 1: Application & API */}
+        <rect x="8" y="8" width="444" height="52" fill="none" stroke="#2A352F" stroke-width="1.25" />
+        <text x="20" y="27" fill="#B5C0BA" font-family="IBM Plex Mono, monospace" font-size="10">01 / APLIKASI &amp; API GATEWAY</text>
+        <text x="20" y="47" fill="#F4F1EA" font-family="IBM Plex Sans, sans-serif" font-size="13" font-weight="600">Laravel (PHP)  ·  ASP.NET Core (C#)  ·  Express.js</text>
 
-      <a
-        href="https://www.linkedin.com/in/faqihyugos/"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="unset min-h-[44px] px-4 py-2 rounded-full font-medium text-sm border border-border-code hover:bg-bg-code/60 text-text-bold transition-colors inline-flex items-center gap-2"
-      >
-        <i class="fa-brands fa-linkedin text-base text-[#0a66c2]"></i>
-        <span>LinkedIn</span>
-      </a>
+        {/* Vertical Connector 1 -> 2 */}
+        <line x1="230" y1="60" x2="230" y2="82" stroke="#F06449" stroke-width="1.5" />
+        <polyline points="225,77 230,83 235,77" fill="none" stroke="#F06449" stroke-width="1.5" />
 
-      <a
-        href="https://github.com/faqihyugos"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="unset min-h-[44px] px-4 py-2 rounded-full font-medium text-sm border border-border-code hover:bg-bg-code/60 text-text-bold transition-colors inline-flex items-center gap-2"
-      >
-        <i class="fa-brands fa-github text-base"></i>
-        <span>GitHub</span>
-      </a>
+        {/* Layer 2: Applied AI & Automation (Highlighted with Bright Vermilion) */}
+        <rect x="8" y="86" width="444" height="56" fill="#111915" stroke="#F06449" stroke-width="1.25" />
+        <text x="20" y="106" fill="#F06449" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600">02 / APPLIED AI &amp; AUTOMATION</text>
+        <text x="20" y="128" fill="#F4F1EA" font-family="IBM Plex Sans, sans-serif" font-size="13" font-weight="600">Python RAG  ·  Qdrant Vector DB  ·  vLLM (GPU)  ·  n8n</text>
 
-      <a
-        href="/projects"
-        class="unset min-h-[44px] px-4 py-2 rounded-full font-medium text-sm border border-border-code hover:bg-bg-code/60 text-text-bold transition-colors inline-flex items-center gap-1.5"
-      >
-        <i class="fa-solid fa-diagram-project text-xs"></i>
-        <span>Proyek</span>
-      </a>
+        {/* Vertical Connector 2 -> 3 */}
+        <line x1="230" y1="142" x2="230" y2="164" stroke="#B5C0BA" stroke-width="1.25" />
+        <polyline points="225,159 230,165 235,159" fill="none" stroke="#B5C0BA" stroke-width="1.25" />
 
-      <a
-        href="/blog"
-        class="unset min-h-[44px] px-4 py-2 rounded-full font-medium text-sm border border-border-code hover:bg-bg-code/60 text-text-bold transition-colors inline-flex items-center gap-1.5"
-      >
-        <i class="fa-solid fa-newspaper text-xs"></i>
-        <span>Artikel</span>
-      </a>
+        {/* Layer 3: Data & Infrastructure */}
+        <rect x="8" y="168" width="214" height="50" fill="none" stroke="#2A352F" stroke-width="1.25" />
+        <text x="20" y="187" fill="#B5C0BA" font-family="IBM Plex Mono, monospace" font-size="10">03A / DATA &amp; ETL</text>
+        <text x="20" y="206" fill="#F4F1EA" font-family="IBM Plex Sans, sans-serif" font-size="12.5" font-weight="600">PostgreSQL · Pentaho PDI</text>
+
+        <rect x="238" y="168" width="214" height="50" fill="none" stroke="#2A352F" stroke-width="1.25" />
+        <text x="250" y="187" fill="#B5C0BA" font-family="IBM Plex Mono, monospace" font-size="10">03B / DELIVERY &amp; SECOPS</text>
+        <text x="250" y="206" fill="#F4F1EA" font-family="IBM Plex Sans, sans-serif" font-size="12.5" font-weight="600">Docker · K3s · CI/CD · Trivy</text>
+      </svg>
     </div>
   </div>
 </section>

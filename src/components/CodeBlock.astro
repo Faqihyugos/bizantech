@@ -4,87 +4,67 @@ import { Prism } from "@astrojs/prism";
 const { language, content } = Astro.props;
 ---
 
-<Prism lang={language} code={content} />
+<div class="editorial-code-block my-6">
+  <Prism lang={language} code={content} />
+</div>
 
 <style is:global>
-  /**
-  https://github.com/PrismJS/prism-themes/blob/master/themes/prism-coldark-dark.css
- * Coldark Theme for Prism.js
- * Theme variation: Dark
- * Tested with HTML, CSS, JS, JSON, PHP, YAML, Bash script
- * @author Armand Philippot <contact@armandphilippot.com>
- * @homepage https://github.com/ArmandPhilippot/coldark-prism
- * @license MIT
- */
+  /*
+    Swiss Technical Editorial Prism Theme
+    Surface: Dark Forest Panel (#18231D) with #2A352F hairline border.
+    Text: Warm Archival Paper (#F4F1EA) + Bright Vermilion (#F06449) + Secondary Dark (#B5C0BA).
+  */
+  .editorial-code-block pre[class*="language-"] {
+    background: #18231d;
+    border: 1px solid #2a352f;
+    border-radius: 0;
+    padding: 1.125rem 1.25rem;
+    margin: 0;
+    overflow-x: auto;
+    max-width: 100%;
+  }
+
   code[class*="language-"],
   pre[class*="language-"] {
-    color: #e3eaf2;
+    color: #f4f1ea;
     background: none;
-    font-family: Consolas, Monaco, "Andale Mono", "Ubuntu Mono", monospace;
+    font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.875rem;
     text-align: left;
     white-space: pre;
     word-spacing: normal;
     word-break: normal;
     word-wrap: normal;
-    line-height: 1.5;
-    -moz-tab-size: 4;
-    -o-tab-size: 4;
-    tab-size: 4;
-    -webkit-hyphens: none;
-    -moz-hyphens: none;
-    -ms-hyphens: none;
+    line-height: 1.6;
+    tab-size: 2;
     hyphens: none;
-  }
-
-  pre[class*="language-"]::-moz-selection,
-  pre[class*="language-"] ::-moz-selection,
-  code[class*="language-"]::-moz-selection,
-  code[class*="language-"] ::-moz-selection {
-    background: #3c526d;
   }
 
   pre[class*="language-"]::selection,
   pre[class*="language-"] ::selection,
   code[class*="language-"]::selection,
   code[class*="language-"] ::selection {
-    background: #3c526d;
-  }
-
-  /* Code blocks */
-  pre[class*="language-"] {
-    padding: 1em;
-    margin: 0.5em 0;
-    overflow: auto;
-  }
-
-  :not(pre) > code[class*="language-"],
-  pre[class*="language-"] {
-    background: #111b27;
-  }
-
-  /* Inline code */
-  :not(pre) > code[class*="language-"] {
-    padding: 0.1em 0.3em;
-    border-radius: 0.3em;
-    white-space: normal;
+    background: #f06449;
+    color: #111915;
   }
 
   .token.comment,
   .token.prolog,
   .token.doctype,
   .token.cdata {
-    color: #8da1b9;
+    color: #93a39b;
+    font-style: italic;
   }
 
   .token.punctuation {
-    color: #e3eaf2;
+    color: #b5c0ba;
   }
 
-  .token.delimiter.important,
-  .token.selector .parent,
   .token.tag,
-  .token.tag .token.punctuation {
-    color: #66cccc;
+  .token.tag .token.punctuation,
+  .token.selector .parent,
+  .token.delimiter.important {
+    color: #f06449;
   }
 
   .token.attr-name,
@@ -93,7 +73,7 @@ const { language, content } = Astro.props;
   .token.number,
   .token.constant,
   .token.selector .token.attribute {
-    color: #e6d37a;
+    color: #e6c67c;
   }
 
   .token.class-name,
@@ -102,7 +82,7 @@ const { language, content } = Astro.props;
   .token.property,
   .token.property-access,
   .token.variable {
-    color: #6cb8e6;
+    color: #d6e4dc;
   }
 
   .token.attr-value,
@@ -111,20 +91,17 @@ const { language, content } = Astro.props;
   .token.selector .token.value,
   .token.string,
   .token.string .token.url-link {
-    color: #91d076;
+    color: #a9d6a5;
   }
 
   .token.builtin,
   .token.keyword-array,
   .token.package,
-  .token.regex {
-    color: #f4adf4;
-  }
-
+  .token.regex,
   .token.function,
   .token.selector .token.class,
   .token.selector .token.id {
-    color: #c699e3;
+    color: #f4c89e;
   }
 
   .token.atrule .token.rule,
@@ -135,196 +112,20 @@ const { language, content } = Astro.props;
   .token.pseudo-element,
   .token.selector,
   .token.unit {
-    color: #e9ae7e;
+    color: #f06449;
   }
 
   .token.deleted,
   .token.important {
-    color: #cd6660;
+    color: #f06449;
+    font-weight: 600;
   }
 
-  .token.keyword-this,
-  .token.this {
-    color: #6cb8e6;
-  }
-
-  .token.important,
-  .token.keyword-this,
-  .token.this,
   .token.bold {
-    font-weight: bold;
-  }
-
-  .token.delimiter.important {
-    font-weight: inherit;
+    font-weight: 600;
   }
 
   .token.italic {
     font-style: italic;
-  }
-
-  .token.entity {
-    cursor: help;
-  }
-
-  .language-markdown .token.title,
-  .language-markdown .token.title .token.punctuation {
-    color: #6cb8e6;
-    font-weight: bold;
-  }
-
-  .language-markdown .token.blockquote.punctuation {
-    color: #f4adf4;
-  }
-
-  .language-markdown .token.code {
-    color: #66cccc;
-  }
-
-  .language-markdown .token.hr.punctuation {
-    color: #6cb8e6;
-  }
-
-  .language-markdown .token.url .token.content {
-    color: #91d076;
-  }
-
-  .language-markdown .token.url-link {
-    color: #e6d37a;
-  }
-
-  .language-markdown .token.list.punctuation {
-    color: #f4adf4;
-  }
-
-  .language-markdown .token.table-header {
-    color: #e3eaf2;
-  }
-
-  .language-json .token.operator {
-    color: #e3eaf2;
-  }
-
-  .language-scss .token.variable {
-    color: #66cccc;
-  }
-
-  /* overrides color-values for the Show Invisibles plugin
- * https://prismjs.com/plugins/show-invisibles/
- */
-  .token.token.tab:not(:empty):before,
-  .token.token.cr:before,
-  .token.token.lf:before,
-  .token.token.space:before {
-    color: #8da1b9;
-  }
-
-  /* overrides color-values for the Toolbar plugin
- * https://prismjs.com/plugins/toolbar/
- */
-  div.code-toolbar > .toolbar.toolbar > .toolbar-item > a,
-  div.code-toolbar > .toolbar.toolbar > .toolbar-item > button {
-    color: #111b27;
-    background: #bef265;
-  }
-
-  div.code-toolbar > .toolbar.toolbar > .toolbar-item > a:hover,
-  div.code-toolbar > .toolbar.toolbar > .toolbar-item > a:focus,
-  div.code-toolbar > .toolbar.toolbar > .toolbar-item > button:hover,
-  div.code-toolbar > .toolbar.toolbar > .toolbar-item > button:focus {
-    color: #111b27;
-    background: #a3e635;
-    text-decoration: none;
-  }
-
-  div.code-toolbar > .toolbar.toolbar > .toolbar-item > span,
-  div.code-toolbar > .toolbar.toolbar > .toolbar-item > span:hover,
-  div.code-toolbar > .toolbar.toolbar > .toolbar-item > span:focus {
-    color: #111b27;
-    background: #8da1b9;
-  }
-
-  /* overrides color-values for the Line Highlight plugin
- * http://prismjs.com/plugins/line-highlight/
- */
-  .line-highlight.line-highlight {
-    background: #3c526d5f;
-    background: linear-gradient(to right, #3c526d5f 70%, #3c526d55);
-  }
-
-  .line-highlight.line-highlight:before,
-  .line-highlight.line-highlight[data-end]:after {
-    background-color: #8da1b9;
-    color: #111b27;
-    box-shadow: 0 1px #3c526d;
-  }
-
-  pre[id].linkable-line-numbers.linkable-line-numbers
-    span.line-numbers-rows
-    > span:hover:before {
-    background-color: #8da1b918;
-  }
-
-  /* overrides color-values for the Line Numbers plugin
- * http://prismjs.com/plugins/line-numbers/
- */
-  .line-numbers.line-numbers .line-numbers-rows {
-    border-right: 1px solid #0b121b;
-    background: #0b121b7a;
-  }
-
-  .line-numbers .line-numbers-rows > span:before {
-    color: #8da1b9da;
-  }
-
-  /* overrides color-values for the Match Braces plugin
- * https://prismjs.com/plugins/match-braces/
- */
-  .rainbow-braces .token.token.punctuation.brace-level-1,
-  .rainbow-braces .token.token.punctuation.brace-level-5,
-  .rainbow-braces .token.token.punctuation.brace-level-9 {
-    color: #e6d37a;
-  }
-
-  .rainbow-braces .token.token.punctuation.brace-level-2,
-  .rainbow-braces .token.token.punctuation.brace-level-6,
-  .rainbow-braces .token.token.punctuation.brace-level-10 {
-    color: #f4adf4;
-  }
-
-  .rainbow-braces .token.token.punctuation.brace-level-3,
-  .rainbow-braces .token.token.punctuation.brace-level-7,
-  .rainbow-braces .token.token.punctuation.brace-level-11 {
-    color: #6cb8e6;
-  }
-
-  .rainbow-braces .token.token.punctuation.brace-level-4,
-  .rainbow-braces .token.token.punctuation.brace-level-8,
-  .rainbow-braces .token.token.punctuation.brace-level-12 {
-    color: #c699e3;
-  }
-
-  /* overrides color-values for the Diff Highlight plugin
- * https://prismjs.com/plugins/diff-highlight/
- */
-  pre.diff-highlight > code .token.token.deleted:not(.prefix),
-  pre > code.diff-highlight .token.token.deleted:not(.prefix) {
-    background-color: #cd66601f;
-  }
-
-  pre.diff-highlight > code .token.token.inserted:not(.prefix),
-  pre > code.diff-highlight .token.token.inserted:not(.prefix) {
-    background-color: #91d0761f;
-  }
-
-  /* overrides color-values for the Command Line plugin
- * https://prismjs.com/plugins/command-line/
- */
-  .command-line .command-line-prompt {
-    border-right: 1px solid #0b121b;
-  }
-
-  .command-line .command-line-prompt > span:before {
-    color: #8da1b9da;
   }
 </style>

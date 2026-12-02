@@ -5,17 +5,30 @@ module.exports = {
   theme: {
     extend: {
       fontFamily: {
-        body: ["Space Grotesk", "sans-serif"],
-        heading: ["Space Grotesk", "sans-serif"],
+        body: ['"IBM Plex Sans"', "system-ui", "-apple-system", "sans-serif"],
+        heading: ['"IBM Plex Sans"', "system-ui", "-apple-system", "sans-serif"],
+        editorial: ['"Newsreader"', "Georgia", "serif"],
+        mono: ['"IBM Plex Mono"', "ui-monospace", "SFMono-Regular", "monospace"],
       },
       colors: {
         transparent: "transparent",
         current: "currentColor",
-        primary: {
-          blue: "rgb(var(--color-primary-blue) / <alpha-value>)",
-          green: "rgb(var(--color-primary-green) / <alpha-value>)",
-          yellow: "rgb(var(--color-primary-yellow) / <alpha-value>)",
+        paper: "#F4F1EA",
+        "paper-tint": "#EAE5D9",
+        "forest-ink": "#111915",
+        "forest-panel": "#18231D",
+        vermilion: {
+          light: "#B83224",
+          dark: "#F06449",
         },
+        primary: {
+          blue: "rgb(var(--color-accent) / <alpha-value>)",
+          green: "rgb(var(--color-accent) / <alpha-value>)",
+          yellow: "rgb(var(--color-accent) / <alpha-value>)",
+        },
+        accent: "rgb(var(--color-accent) / <alpha-value>)",
+        surface: "rgb(var(--color-bg-surface) / <alpha-value>)",
+        rule: "rgb(var(--color-border-rule) / <alpha-value>)",
         text: {
           body: "rgb(var(--color-text-body) / <alpha-value>)",
           bold: "rgb(var(--color-text-bold) / <alpha-value>)",
@@ -34,22 +47,29 @@ module.exports = {
           code: "rgb(var(--color-border-code) / <alpha-value>)",
         },
       },
-      typography: (theme) => ({
+      typography: () => ({
         DEFAULT: {
           css: {
+            maxWidth: "70ch",
+            fontFamily: '"IBM Plex Sans", system-ui, sans-serif',
             a: {
-              "text-decoration": "none",
-              "background-repeat": "no-repeat",
-              "background-size": "100% 1.5px",
-              "background-position": "0 100%",
-              "background-image":
-                "linear-gradient(to right, rgb(var(--color-text-link)/1), rgb(var(--color-text-link)/1))",
+              color: "rgb(var(--color-text-link))",
+              textDecoration: "underline",
+              textDecorationThickness: "1.5px",
+              textUnderlineOffset: "3px",
+              fontWeight: "500",
               "&:hover": {
-                color: "rgb(var(--color-text-link))",
+                color: "rgb(var(--color-text-heading))",
               },
             },
             "h1, h2, h3, h4, h5": {
               color: "rgb(var(--color-text-heading))",
+              fontWeight: "700",
+              letterSpacing: "-0.02em",
+            },
+            h2: {
+              marginTop: "2.25rem",
+              marginBottom: "0.875rem",
             },
             "code::before": {
               content: "none",
@@ -57,56 +77,66 @@ module.exports = {
             "code::after": {
               content: "none",
             },
+            code: {
+              fontFamily: '"IBM Plex Mono", ui-monospace, monospace',
+              fontWeight: "500",
+              fontSize: "0.875em",
+            },
             blockquote: {
-              border: "none",
-              position: "relative",
-              width: "96%",
-              margin: "0 auto",
-              "font-size": "1.0625em",
-              "padding-top": "1.5rem",
-              "padding-bottom": "0.5rem",
-              "padding-left": "1.5rem",
-              "padding-right": "1.5rem",
-            },
-            "blockquote::before": {
-              "font-family": "Arial",
-              content: "'“'",
-              "font-size": "4em",
-              color: "rgb(var(--color-text-bold))",
-              position: "absolute",
-              left: "-10px",
-              top: "-10px",
-            },
-            "blockquote::after": {
-              content: "",
+              borderLeftWidth: "2px",
+              borderLeftColor: "rgb(var(--color-accent))",
+              backgroundColor: "rgb(var(--color-bg-surface))",
+              color: "rgb(var(--color-text-heading))",
+              fontFamily: '"Newsreader", Georgia, serif',
+              fontStyle: "italic",
+              fontWeight: "400",
+              fontSize: "1.125em",
+              padding: "1rem 1.25rem",
+              margin: "1.75rem 0",
             },
             "blockquote p:first-of-type::before": {
-              content: "",
+              content: "none",
             },
             "blockquote p:last-of-type::after": {
-              content: "",
+              content: "none",
+            },
+            hr: {
+              borderColor: "rgb(var(--color-border-rule))",
+            },
+            img: {
+              border: "1px solid rgb(var(--color-border-rule))",
+            },
+            table: {
+              fontSize: "0.9375rem",
+              borderCollapse: "collapse",
+            },
+            thead: {
+              borderBottomWidth: "1.5px",
+              borderBottomColor: "rgb(var(--color-text-heading))",
+            },
+            "tbody tr": {
+              borderBottomColor: "rgb(var(--color-border-rule))",
             },
           },
         },
-        bubblegum: {
+        editorial: {
           css: {
             "--tw-prose-body": "rgb(var(--color-text-body))",
             "--tw-prose-headings": "rgb(var(--color-text-heading))",
-            "--tw-prose-lead": "rgb(var(--color-text-body))",
-            "--tw-prose-links": "rgb(var(--color-text-body))",
+            "--tw-prose-lead": "rgb(var(--color-text-muted))",
+            "--tw-prose-links": "rgb(var(--color-text-link))",
             "--tw-prose-bold": "rgb(var(--color-text-bold))",
-            "--tw-prose-counters": "rgb(var(--color-text-body))",
-            "--tw-prose-bullets": "rgb(var(--color-text-body))",
-            "--tw-prose-hr": "rgb(var(--color-text-muted))",
-            "--tw-prose-quotes": "rgb(var(--color-text-body))",
-            "--tw-prose-quote-borders": "rgb(var(--color-text-muted))",
-            "--tw-prose-captions": "rgb(var(--color-primary-heading))",
-            "--tw-prose-quote-captions": "rgb(var(--color-primary-heading))",
+            "--tw-prose-counters": "rgb(var(--color-accent))",
+            "--tw-prose-bullets": "rgb(var(--color-accent))",
+            "--tw-prose-hr": "rgb(var(--color-border-rule))",
+            "--tw-prose-quotes": "rgb(var(--color-text-heading))",
+            "--tw-prose-quote-borders": "rgb(var(--color-accent))",
+            "--tw-prose-captions": "rgb(var(--color-text-muted))",
             "--tw-prose-code": "rgb(var(--color-text-code))",
-            "--tw-prose-pre-code": "rgb(var(--color-text-code))",
-            "--tw-prose-pre-bg": "rgb(var(--color-bg-code))",
-            "--tw-prose-th-borders": "rgb(var(--color-text-muted))",
-            "--tw-prose-td-borders": "rgb(var(--color-text-muted))",
+            "--tw-prose-pre-code": "#F4F1EA",
+            "--tw-prose-pre-bg": "#18231D",
+            "--tw-prose-th-borders": "rgb(var(--color-border-rule))",
+            "--tw-prose-td-borders": "rgb(var(--color-border-rule))",
           },
         },
       }),

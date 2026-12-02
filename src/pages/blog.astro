@@ -17,71 +17,245 @@ const sortedPosts = posts
       new Date(b.frontmatter.date).valueOf() -
       new Date(a.frontmatter.date).valueOf()
   );
+
+const [leadPost, ...otherPosts] = sortedPosts;
+
+const formatDate = (date: Date) =>
+  new Date(date).toLocaleDateString("id-ID", {
+    year: "numeric",
+    month: "short",
+    day: "numeric",
+  });
+
+const leadLocalImage =
+  leadPost &&
+  !leadPost.frontmatter.external &&
+  leadPost.frontmatter.ogImagePath?.startsWith("/")
+    ? leadPost.frontmatter.ogImagePath
+    : null;
 ---
 
 <PageLayout>
-  <PageMeta title={`Blog | ${SITE_TITLE}`} slot="meta" />
-  <section slot="main" class="w-full sm:w-[75ch] mx-auto py-8">
-    <div class="flex flex-col sm:flex-row items-top gap-4">
-      <div class="w-full sm:px-2">
-        <div class="text-left pl-4 sm:pl-6">
-          <h1 class="text-3xl md:text-4xl font-bold text-gray-800 dark:text-slate-200 mb-2">
-            Blog
-          </h1>
-          <p class="text-gray-600 dark:text-slate-400">
-            Selamat datang di blog saya! Di sini, saya akan membagikan berbagai
-            topik seputar teknologi, pengembangan perangkat lunak, dan pengalaman
-            saya dalam industri ini. Saya berharap blog ini dapat menjadi sumber
-            inspirasi dan informasi bagi pembaca.
+  <PageMeta
+    title={`Blog | ${SITE_TITLE}`}
+    description="Dokumentasi dan catatan teknis seputar DevSecOps, arsitektur backend, validasi API, Kubernetes, dan Linux."
+    slot="meta"
+  />
+  <section slot="main" class="pt-8 sm:pt-12 pb-6">
+    {/* Top Folio Bar */}
+    <div class="folio-bar">
+      <span class="text-text-muted">Arsip Tulisan / Catatan Teknis</span>
+      <span class="text-accent font-semibold">
+        {String(sortedPosts.length).padStart(2, "0")} Artikel
+      </span>
+    </div>
+
+    <div class="mt-7 max-w-3xl">
+      <h1
+        class="font-heading font-bold text-text-heading tracking-[-0.03em] leading-[1.08]"
+        style="font-size: clamp(2rem, 4.5vw, 3.25rem);"
+      >
+        Catatan <em class="editorial-em text-accent">teknis</em> rekayasa
+        perangkat lunak.
+      </h1>
+      <p class="mt-4 text-base text-text-muted leading-relaxed">
+        Dokumentasi praktik kerja, catatan arsitektur backend, validasi API,
+        keamanan kontainer, dan eksperimen infrastruktur lokal.
+      </p>
+    </div>
+
+    {
+      sortedPosts.length === 0 ? (
+        <div class="mt-10 p-8 border border-rule bg-surface">
+          <p class="font-mono text-xs text-accent font-semibold">Arsip Kosong</p>
+          <p class="mt-2 text-base font-semibold text-text-heading">
+            Belum ada artikel yang dipublikasikan saat ini.
+          </p>
+          <p class="mt-1 text-sm text-text-muted">
+            Kembali ke{" "}
+            <a href="/" class="text-accent">
+              halaman beranda
+            </a>{" "}
+            untuk melihat profil dan proyek terbaru.
           </p>
         </div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 p-2 sm:p-6">
-          {
-            sortedPosts.map((post) => {
-              const formattedDate = new Date(
-                post.frontmatter.date
-              ).toLocaleDateString("id-ID", {
-                year: "numeric",
-                month: "short",
-                day: "numeric",
-              });
-              return (
-                <article class="bg-white dark:bg-slate-600 shadow rounded-lg">
-                  <a href={post.frontmatter.external ? post.frontmatter.url : `/blog/${post.slug}`}>
-                    <span class="block relative" style="padding-top: 52.4752%;">
-                      <img
-                        alt={post.frontmatter.title}
-                        src={post.frontmatter.ogImagePath || '/images/blogster.png'}
-                        class="rounded-t-lg absolute inset-0 w-full h-full object-cover"
-                        loading="lazy"
-                        decoding="async"
-                      />
+      ) : (
+        <div class="mt-10 space-y-12">
+          {/* Featured Latest Article (Dark Forest Editorial Band) */}
+          {leadPost && (
+            <article class="bg-[#111915] dark:bg-[#18231D] text-[#F4F1EA] border border-[#2A352F] grid grid-cols-1 lg:grid-cols-12">
+              {leadLocalImage && (
+                <a
+                  href={
+                    leadPost.frontmatter.external
+                      ? leadPost.frontmatter.url
+                      : `/blog/${leadPost.slug}`
+                  }
+                  class="unset lg:col-span-5 relative block border-b lg:border-b-0 lg:border-r border-[#2A352F] bg-[#18231D] h-56 sm:h-64 lg:h-auto overflow-hidden"
+                >
+                  <img
+                    src={leadLocalImage}
+                    alt={leadPost.frontmatter.title}
+                    width="1200"
+                    height="630"
+                    fetchpriority="high"
+                    decoding="async"
+                    class="w-full h-full lg:absolute lg:inset-0 object-cover object-top block"
+                  />
+                </a>
+              )}
+
+              <div
+                class:list={[
+                  leadLocalImage ? "lg:col-span-7" : "lg:col-span-12",
+                  "p-6 sm:p-8 flex flex-col justify-between gap-6",
+                ]}
+              >
+                <div>
+                  <div class="flex items-baseline justify-between gap-3 pb-3 border-b border-[#2A352F] font-mono text-xs">
+                    <span class="text-[#F06449] font-semibold">
+                      01 / Tulisan Terbaru
                     </span>
-                  </a>
-                  <div class="p-2 pt-3">
-                    <p class="text-xs text-gray-600 dark:text-slate-300">
-                      <time datetime={post.frontmatter.date.toISOString()}>
-                        {formattedDate}
-                      </time>
-                    </p>
-                    <a
-                      class="py-2 cursor-pointer decoration-lime-500 dark:decoration-[#bef265] hover:underline hover:text-lime-700 dark:hover:text-[#bef265]"
-                      href={post.frontmatter.external ? post.frontmatter.url : `/blog/${post.slug}`}
-                      target={post.frontmatter.external ? "_blank" : undefined}
+                    <time
+                      class="text-[#B5C0BA]"
+                      datetime={leadPost.frontmatter.date.toISOString()}
                     >
-                      <span class="block">
-                        <h2 class="text-xl  text-gray-700 dark:text-slate-300 font-bold">
-                          {post.frontmatter.title}
-                        </h2>
-                      </span>
-                    </a>
+                      {formatDate(leadPost.frontmatter.date)}
+                    </time>
                   </div>
-                </article>
-              );
-            })
-          }
+
+                  <h2 class="mt-5 text-2xl sm:text-[1.7rem] font-bold text-[#F4F1EA] leading-[1.18] tracking-[-0.02em]">
+                    <a
+                      href={
+                        leadPost.frontmatter.external
+                          ? leadPost.frontmatter.url
+                          : `/blog/${leadPost.slug}`
+                      }
+                      target={
+                        leadPost.frontmatter.external ? "_blank" : undefined
+                      }
+                      rel={
+                        leadPost.frontmatter.external
+                          ? "noopener noreferrer"
+                          : undefined
+                      }
+                      class="unset hover:text-[#F06449] transition-colors"
+                    >
+                      {leadPost.frontmatter.title}
+                    </a>
+                  </h2>
+
+                  {leadPost.frontmatter.description && (
+                    <p class="mt-3 text-sm sm:text-base text-[#B5C0BA] leading-relaxed">
+                      {leadPost.frontmatter.description}
+                    </p>
+                  )}
+                </div>
+
+                <div>
+                  <a
+                    href={
+                      leadPost.frontmatter.external
+                        ? leadPost.frontmatter.url
+                        : `/blog/${leadPost.slug}`
+                    }
+                    target={
+                      leadPost.frontmatter.external ? "_blank" : undefined
+                    }
+                    rel={
+                      leadPost.frontmatter.external
+                        ? "noopener noreferrer"
+                        : undefined
+                    }
+                    class="unset min-h-[44px] px-5 inline-flex items-center bg-[#F06449] text-[#111915] hover:bg-[#F4F1EA] font-mono text-xs font-semibold transition-colors"
+                  >
+                    Baca Artikel Lengkap
+                  </a>
+                </div>
+              </div>
+            </article>
+          )}
+
+          {/* Hairline 2-Column Editorial Typography Matrix */}
+          {otherPosts.length > 0 && (
+            <div>
+              <div class="pb-3 border-b-[1.5px] border-text-heading flex items-baseline justify-between font-mono text-xs">
+                <span class="text-text-heading font-semibold">Indeks Artikel</span>
+                <span class="text-text-muted">Diurutkan dari terbaru</span>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 border-l border-rule">
+                {otherPosts.map((post, idx) => {
+                  const targetUrl = post.frontmatter.external
+                    ? post.frontmatter.url
+                    : `/blog/${post.slug}`;
+                  const indexLabel = String(idx + 2).padStart(2, "0");
+
+                  return (
+                    <article class="border-r border-b border-rule bg-bg-body p-6 flex flex-col justify-between gap-5 hover:bg-surface/60 transition-colors">
+                      <div>
+                        <div class="flex items-baseline justify-between gap-3 pb-3 border-b border-rule/70 font-mono text-xs">
+                          <span class="text-accent font-semibold">
+                            {indexLabel}
+                          </span>
+                          <time
+                            class="text-text-muted"
+                            datetime={post.frontmatter.date.toISOString()}
+                          >
+                            {formatDate(post.frontmatter.date)}
+                          </time>
+                        </div>
+
+                        <h2 class="mt-4 text-lg sm:text-xl font-bold text-text-heading leading-snug tracking-[-0.015em]">
+                          <a
+                            href={targetUrl}
+                            target={
+                              post.frontmatter.external ? "_blank" : undefined
+                            }
+                            rel={
+                              post.frontmatter.external
+                                ? "noopener noreferrer"
+                                : undefined
+                            }
+                            class="unset hover:text-accent transition-colors"
+                          >
+                            {post.frontmatter.title}
+                          </a>
+                        </h2>
+
+                        {post.frontmatter.description && (
+                          <p class="mt-2.5 text-sm text-text-muted leading-relaxed line-clamp-3">
+                            {post.frontmatter.description}
+                          </p>
+                        )}
+                      </div>
+
+                      <div class="pt-2">
+                        <a
+                          href={targetUrl}
+                          target={
+                            post.frontmatter.external ? "_blank" : undefined
+                          }
+                          rel={
+                            post.frontmatter.external
+                              ? "noopener noreferrer"
+                              : undefined
+                          }
+                          class="unset min-h-[44px] inline-flex items-center font-mono text-xs font-semibold text-accent hover:text-text-heading underline underline-offset-4"
+                        >
+                          {post.frontmatter.external
+                            ? "Buka Tautan Eksternal"
+                            : "Baca Catatan"}
+                        </a>
+                      </div>
+                    </article>
+                  );
+                })}
+              </div>
+            </div>
+          )}
         </div>
-      </div>
-    </div>
+      )
+    }
   </section>
 </PageLayout>

@@ -1,57 +1,43 @@
 ---
 import Nav from "./Nav.astro";
 import DarkModeToggle from "./DarkModeToggle.astro";
+
+const pathname = Astro.url.pathname.replace(/\/$/, "");
+const folioSection =
+  pathname === ""
+    ? "Portfolio"
+    : pathname.startsWith("/blog")
+    ? "Catatan Teknis"
+    : pathname.startsWith("/projects")
+    ? "Proyek"
+    : "Arsip";
 ---
 
-<header class="">
+<header class="w-full border-b-[1.5px] border-rule bg-bg-body">
   <a
-    class="unset absolute z-10 left-[50%] -top-[100rem] translate-x-[-50%] bg-white text-black px-8 py-2 focus:top-[initial]"
+    class="unset sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-[#111915] focus:text-[#F4F1EA] focus:font-mono focus:text-xs"
     href="#main"
   >
-    Skip to content
+    Lewati ke konten utama
   </a>
-  <Nav />
-  <div
-    class="justify-self-end py-2 flex items-center content-center text-text-bold"
-  >
-    <a
-      class="unset ml-4 rounded-sm transition-[background-size] duration-150 bg-left-bottom bg-[length:0%_55%] hover:bg-[length:100%_55%] bg-no-repeat bg-gradient-to-r from-primary-blue to-primary-blue dark:bg-none dark:hover:text-primary-blue inline-flex items-center gap-1 text-sm font-semibold"
-      href="https://resmume.com/resume/ZmFxaWh5dWdvc0BnbWFpbC5jb206MjcxNzU=/"
-      target="_blank"
-      rel="noopener noreferrer"
-    >
-      <i class="fa-solid fa-file-pdf" aria-hidden="true" title="CV"></i>
-      <span>CV</span>
-    </a>
-    <a
-      class="unset ml-4 rounded-sm transition-[background-size] duration-150 ease-in-out bg-left-bottom bg-[length:0%_55%] hover:bg-[length:100%_55%] bg-no-repeat bg-gradient-to-r from-primary-yellow to-primary-yellow dark:bg-none dark:hover:text-primary-yellow"
-      href="https://github.com/faqihyugos"
-      target="_blank"
-      rel="noopener noreferrer"
-    >
-      <i class="fa-brands fa-github" aria-hidden="true" title="GitHub"></i>
-      <span>GitHub</span>
-    </a>
-    <a
-      class="unset ml-4 rounded-sm transition-[background-size] duration-150 bg-left-bottom bg-[length:0%_55%] hover:bg-[length:100%_55%] bg-no-repeat bg-gradient-to-r from-primary-blue to-primary-blue dark:bg-none dark:hover:text-primary-blue"
-      href="https://www.linkedin.com/in/faqihyugos"
-      target="_blank"
-      rel="noopener noreferrer"
-    >
-      <i class="fa-brands fa-linkedin" aria-hidden="true" title="linkedin"></i>
-      <span>Linkedin</span>
-    </a>
+
+  <div class="max-w-5xl mx-auto px-5 sm:px-8 py-3 flex items-center justify-between gap-4">
+    <div class="flex items-baseline gap-2.5 min-w-0">
+      <a
+        href="/"
+        class="unset min-h-[44px] inline-flex items-center font-heading font-bold text-base sm:text-lg tracking-tight text-text-heading hover:text-accent transition-colors"
+      >
+        faqihyugos.com
+      </a>
+      <span class="hidden sm:inline font-mono text-xs text-text-muted" aria-hidden="true">/</span>
+      <span class="hidden sm:inline font-mono text-xs text-text-muted truncate">
+        {folioSection}
+      </span>
+    </div>
+
+    <div class="flex items-center gap-3 sm:gap-5">
+      <Nav />
+      <DarkModeToggle />
+    </div>
   </div>
-  <DarkModeToggle />
 </header>
-<style>
-  header {
-    grid-area: header;
-    display: grid;
-    align-items: center;
-    grid-template-columns: minmax(0, 1fr) minmax(0, max-content) minmax(
-        0,
-        max-content
-      );
-  }
-</style>

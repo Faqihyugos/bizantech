@@ -1,55 +1,53 @@
 ---
 const currentYear = new Date().getFullYear();
-const CV_URL = "https://resmume.com/resume/ZmFxaWh5dWdvc0BnbWFpbC5jb206MjcxNzU=/";
+const CV_URL =
+  "https://resmume.com/resume/ZmFxaWh5dWdvc0BnbWFpbC5jb206MjcxNzU=/";
 ---
 
-<footer class="py-8 mt-12 border-t border-border-code/40 text-xs text-text-muted">
-  <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
-    <div>
-      <p class="font-medium text-text-body">
-        © {currentYear} Faqih Yugo Susilo. Software Engineer.
+<footer class="w-full mt-16 border-t-[1.5px] border-rule bg-bg-body">
+  <div class="max-w-5xl mx-auto px-5 sm:px-8 py-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+    <div class="space-y-1">
+      <p class="text-sm font-semibold text-text-heading">
+        © {currentYear} Faqih Yugo Susilo. Full-Stack Engineer.
       </p>
-      <p class="mt-0.5">
-        Enterprise Applications, Backend Architecture & DevSecOps.
+      <p class="text-xs text-text-muted">
+        Enterprise Applications, Backend Architecture, Applied AI, dan DevSecOps.
       </p>
     </div>
 
-    <div class="flex items-center gap-4">
+    <div class="flex flex-wrap items-center gap-x-5 gap-y-1 font-mono text-xs">
       <a
         href={CV_URL}
         target="_blank"
         rel="noopener noreferrer"
-        class="unset hover:text-primary-blue transition-colors inline-flex items-center gap-1 font-semibold text-primary-blue"
-        aria-label="CV / Resume Faqih Yugo Susilo"
+        class="unset min-h-[44px] inline-flex items-center text-accent font-semibold hover:text-text-heading transition-colors"
       >
-        <i class="fa-solid fa-file-pdf" aria-hidden="true"></i>
-        <span>CV</span>
+        CV
       </a>
       <a
         href="https://www.linkedin.com/in/faqihyugos/"
         target="_blank"
         rel="noopener noreferrer"
-        class="unset hover:text-primary-blue transition-colors"
-        aria-label="Profil LinkedIn Faqih Yugo Susilo"
+        class="unset min-h-[44px] inline-flex items-center text-text-muted hover:text-text-heading transition-colors"
       >
-        <i class="fa-brands fa-linkedin text-base" aria-hidden="true"></i>
+        LinkedIn
       </a>
       <a
         href="https://github.com/faqihyugos"
         target="_blank"
         rel="noopener noreferrer"
-        class="unset hover:text-primary-blue transition-colors"
-        aria-label="Profil GitHub Faqih Yugo Susilo"
+        class="unset min-h-[44px] inline-flex items-center text-text-muted hover:text-text-heading transition-colors"
       >
-        <i class="fa-brands fa-github text-base" aria-hidden="true"></i>
+        GitHub
       </a>
       <a
         href="/rss.xml"
-        class="unset hover:text-primary-blue transition-colors"
-        aria-label="RSS Feed Blog"
+        class="unset min-h-[44px] inline-flex items-center text-text-muted hover:text-text-heading transition-colors"
       >
-        <i class="fa-solid fa-rss text-sm" aria-hidden="true"></i>
+        RSS
       </a>
+      <span class="hidden sm:inline text-rule" aria-hidden="true">|</span>
+      <span class="text-text-heading font-medium">faqihyugos.com</span>
     </div>
   </div>
 </footer>

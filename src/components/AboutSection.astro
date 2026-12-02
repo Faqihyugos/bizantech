@@ -1,110 +1,111 @@
 ---
-const CV_URL = "https://resmume.com/resume/ZmFxaWh5dWdvc0BnbWFpbC5jb206MjcxNzU=/";
+const CV_URL =
+  "https://resmume.com/resume/ZmFxaWh5dWdvc0BnbWFpbC5jb206MjcxNzU=/";
 
 const corePillars = [
   {
+    index: "01",
     title: "Aplikasi Enterprise & Pemerintahan",
-    description: "Pengalaman 4 tahun membangun dan mengelola sistem enterprise di instansi pemerintah (KPK RI).",
+    description:
+      "Pengalaman 4 tahun membangun dan mengelola sistem enterprise di instansi pemerintah (KPK RI).",
+    meta: "Laravel / ASP.NET Core / PostgreSQL",
   },
   {
+    index: "02",
     title: "Applied AI, RAG & LLM Studio",
-    description: "Implementasi ChatBot Aduan dengan RAG, Qdrant, dan setup vLLM model GPU (Qwen 3.8, Gemma 4).",
+    description:
+      "Implementasi ChatBot Aduan berbasis RAG dengan Qdrant, serta konfigurasi vLLM di server GPU (Qwen 3.8, Gemma 4).",
+    meta: "Python / Qdrant / vLLM / GPU Server",
   },
   {
+    index: "03",
     title: "Data Pipeline & Otomasi Sistem",
-    description: "Migrasi data via Pentaho PDI (mempercepat proses 30%) dan otomasi n8n untuk integrasi API gateway.",
+    description:
+      "Migrasi data menggunakan Pentaho PDI yang mempercepat proses sebesar 30%, serta otomasi n8n untuk integrasi API gateway.",
+    meta: "Pentaho PDI / n8n / API Gateway",
   },
   {
-    title: "Multi-Stack Backend (.NET & Laravel)",
-    description: "Arsitektur API berstandar tinggi dengan ASP.NET Core, Laravel (PHP), Express.js, dan optimasi PostgreSQL.",
-  },
-];
-
-const skillGroups = [
-  {
-    category: "Backend",
-    items: ["Laravel (PHP)", ".NET Core (C#)", "Node.js (Express.js)", "Python"],
-  },
-  {
-    category: "AI & Data",
-    items: ["RAG Architecture", "Qdrant Vector DB", "LLM Studio", "vLLM (GPU)", "Pentaho PDI"],
-  },
-  {
-    category: "Frontend",
-    items: ["Blade", "Vue.js", "jQuery", "Blazor", "Tailwind CSS"],
-  },
-  {
-    category: "Database",
-    items: ["PostgreSQL (Optimasi Kueri)", "MySQL"],
-  },
-  {
-    category: "DevOps & Tools",
-    items: ["Docker", "Git / GitHub", "CI/CD", "n8n Automation", "Syncfusion"],
+    index: "04",
+    title: "Multi-Stack Backend & Keamanan Data",
+    description:
+      "Perancangan API dan gateway enkripsi dengan ASP.NET Core, Laravel, Express.js, dan optimasi kueri PostgreSQL.",
+    meta: "REST API / Enkripsi / Docker",
   },
 ];
 ---
 
-<section class="mb-6 p-5 sm:p-6 rounded-xl border border-border-code/80 bg-bg-body shadow-sm">
-  <div class="flex items-center justify-between mb-4">
-    <h3 class="text-xl font-bold text-text-heading">Profil Profesional</h3>
-    <a
-      href={CV_URL}
-      target="_blank"
-      rel="noopener noreferrer"
-      class="unset text-xs font-semibold text-primary-blue hover:underline inline-flex items-center gap-1"
-    >
-      <i class="fa-solid fa-file-pdf"></i>
-      <span>Download CV Resmi</span>
-      <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
-    </a>
+<section aria-labelledby="about-heading" class="pt-14 sm:pt-18">
+  {/* Top Folio Bar */}
+  <div class="folio-bar">
+    <span class="text-text-muted">Profil Profesional / Fokus Rekayasa</span>
+    <span class="text-accent font-semibold">02 / 06</span>
   </div>
 
-  <div class="text-sm text-text-body space-y-4 leading-relaxed">
-    <p class="text-base text-text-bold">
-      Full-Stack Engineer dengan pengalaman 4 tahun dalam membangun, mengoptimalkan, dan mengelola aplikasi enterprise serta integrasi sistem di instansi pemerintah.
-    </p>
+  {/* Broadsheet 2-Column Split */}
+  <div class="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-0">
+    {/* Left Editorial Column */}
+    <div class="lg:col-span-5 lg:pr-10 lg:border-r lg:border-rule flex flex-col justify-between gap-6">
+      <div>
+        <h2
+          id="about-heading"
+          class="font-heading font-bold text-text-heading tracking-[-0.025em] leading-[1.12]"
+          style="font-size: clamp(1.75rem, 3.2vw, 2.375rem);"
+        >
+          Empat tahun membangun sistem yang{" "}
+          <em class="editorial-em text-accent">andal</em> di lingkungan instansi.
+        </h2>
 
-    <p>
-      Menguasai <strong class="text-text-bold">Laravel</strong>, <strong class="text-text-bold">.NET</strong>, 
-      <strong class="text-text-bold">Python</strong>, serta teknologi AI modern seperti 
-      <strong class="text-text-bold">RAG</strong>, <strong class="text-text-bold">Qdrant</strong>, dan 
-      <strong class="text-text-bold">LLM Studio</strong>. Berhasil mengoptimalkan pipeline chatbot sehingga waktu pemrosesan berkurang sebesar 30%. Berpengalaman mengembangkan API, data pipeline, integrasi lintas sistem, dan deployment berbasis Docker dengan standar keamanan tinggi.
-    </p>
+        <p class="mt-5 text-base text-text-body leading-[1.6]">
+          Saya bekerja sebagai Full-Stack Engineer yang berfokus pada pengembangan,
+          optimasi, dan integrasi aplikasi enterprise di lingkungan pemerintahan.
+        </p>
 
-    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
-      {corePillars.map((pillar) => (
-        <div class="p-3.5 rounded-lg bg-bg-code/20 border border-border-code/60">
-          <h4 class="text-xs font-bold text-text-heading mb-1 flex items-center gap-1.5">
-            <i class="fa-solid fa-check text-primary-blue text-xs"></i>
-            <span>{pillar.title}</span>
-          </h4>
-          <p class="text-xs text-text-muted leading-relaxed">
-            {pillar.description}
-          </p>
-        </div>
-      ))}
+        <p class="mt-4 text-sm sm:text-base text-text-muted leading-[1.6]">
+          Keseharian teknis saya mencakup Laravel, ASP.NET Core, dan Python,
+          termasuk implementasi AI terapan menggunakan RAG, Qdrant, dan LLM
+          Studio. Optimalisasi pipeline chatbot yang saya bangun menurunkan waktu
+          pemrosesan sebesar 30%, berjalan di atas deployment Docker dengan
+          standar keamanan instansi.
+        </p>
+      </div>
+
+      <div class="pt-5 border-t border-rule flex items-center justify-between text-xs font-mono">
+        <span class="text-text-muted">Dokumen Lengkap</span>
+        <a
+          href={CV_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="unset min-h-[44px] inline-flex items-center text-accent font-semibold underline underline-offset-4 hover:text-text-heading"
+        >
+          Unduh Curriculum Vitae
+        </a>
+      </div>
     </div>
 
-    <div class="pt-3 border-t border-border-code/50">
-      <h4 class="text-xs font-semibold text-text-heading uppercase tracking-wider mb-2.5">
-        Keahlian & Penguasaan Teknologi (Sesuai CV)
-      </h4>
-      <div class="space-y-2">
-        {skillGroups.map((group) => (
-          <div class="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-3 text-xs">
-            <span class="w-28 font-semibold text-text-bold flex-shrink-0">
-              {group.category}:
-            </span>
-            <div class="flex flex-wrap gap-1.5">
-              {group.items.map((item) => (
-                <span class="px-2 py-0.5 rounded text-[11px] font-mono bg-bg-code/30 border border-border-code text-text-body">
-                  {item}
-                </span>
-              ))}
-            </div>
-          </div>
-        ))}
-      </div>
+    {/* Right Numbered Diagnosis Rows */}
+    <div class="lg:col-span-7 lg:pl-10">
+      <ol class="divide-y divide-rule border-t border-b border-rule lg:border-t-0">
+        {
+          corePillars.map((pillar) => (
+            <li class="py-5 first:pt-0 lg:first:pt-0 grid grid-cols-12 gap-4 items-start">
+              <span class="col-span-2 sm:col-span-1 font-mono text-lg font-semibold text-accent leading-none pt-1">
+                {pillar.index}
+              </span>
+              <div class="col-span-10 sm:col-span-11">
+                <h3 class="text-base sm:text-lg font-bold text-text-heading leading-snug">
+                  {pillar.title}
+                </h3>
+                <p class="mt-1.5 text-sm text-text-muted leading-relaxed">
+                  {pillar.description}
+                </p>
+                <p class="mt-2 font-mono text-xs text-text-heading/80">
+                  {pillar.meta}
+                </p>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
     </div>
   </div>
 </section>

@@ -1,80 +1,201 @@
 ---
 import HeaderLink from "./HeaderLink.astro";
-const CV_URL = "https://resmume.com/resume/ZmFxaWh5dWdvc0BnbWFpbC5jb206MjcxNzU=/";
+
+const CV_URL =
+  "https://resmume.com/resume/ZmFxaWh5dWdvc0BnbWFpbC5jb206MjcxNzU=/";
 ---
 
 <Fragment>
-  <nav class="hidden md:inline">
-    <section class="text-text-bold">
-      <ul class="unset flex gap-4 [&>li]:p-0">
-        <li><HeaderLink href="/">Home</HeaderLink></li>
-        <li><HeaderLink href="/blog">Blog</HeaderLink></li>
-        <li><HeaderLink href="/projects">Projects</HeaderLink></li>
-      </ul>
-    </section>
+  {/* Desktop navigation */}
+  <nav aria-label="Navigasi utama" class="hidden md:flex items-center gap-6">
+    <ul class="unset flex items-center gap-6">
+      <li><HeaderLink href="/">Beranda</HeaderLink></li>
+      <li><HeaderLink href="/blog">Blog</HeaderLink></li>
+      <li><HeaderLink href="/projects">Proyek</HeaderLink></li>
+    </ul>
+    <span class="h-4 w-px bg-rule" aria-hidden="true"></span>
+    <div class="flex items-center gap-4 text-sm font-mono">
+      <a
+        href={CV_URL}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="unset min-h-[44px] inline-flex items-center px-1 text-accent font-semibold hover:text-text-heading transition-colors"
+      >
+        CV
+      </a>
+      <a
+        href="https://github.com/faqihyugos"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="unset min-h-[44px] inline-flex items-center px-1 text-text-muted hover:text-text-heading transition-colors"
+      >
+        GitHub
+      </a>
+      <a
+        href="https://www.linkedin.com/in/faqihyugos"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="unset min-h-[44px] inline-flex items-center px-1 text-text-muted hover:text-text-heading transition-colors"
+      >
+        LinkedIn
+      </a>
+    </div>
   </nav>
-  <nav class="md:hidden">
-    <button id="mobile-menu-open">
-      <i class="fa-solid fa-bars" aria-hidden="true" title="Open mobile menu"
-      ></i>
-      <span class="fa-sr-only">Open mobile menu</span>
-    </button>
-    <section
-      id="mobile-menu"
-      class="hide-menu fixed top-0 left-0 z-10 w-full h-full transition-transform bg-black/75 border-primary-blue"
+
+  {/* Mobile navigation trigger & accessible drawer */}
+  <div class="md:hidden">
+    <button
+      id="mobile-menu-open"
+      type="button"
+      aria-expanded="false"
+      aria-controls="mobile-menu"
+      class="min-h-[44px] px-3 inline-flex items-center gap-2 border border-rule bg-surface text-text-heading hover:border-text-heading font-mono text-xs font-medium transition-colors"
     >
-      <div class="bg-bg-body w-[75%] h-full drop-shadow-2xl">
-        <button id="mobile-menu-close" class="px-6 h-[5rem] text-lg xml-[1px]">
-          <i
-            class="fa-solid fa-xmark"
-            aria-hidden="true"
-            title="Close mobile menu"></i>
-          <span class="fa-sr-only">Close mobile menu</span>
-        </button>
-        <ul class="unset flex flex-col text-text-bold gap-4 [&>li]:p-0 px-6">
-          <li><HeaderLink href="/">Home</HeaderLink></li>
-          <li><HeaderLink href="/blog">Blog</HeaderLink></li>
-          <li><HeaderLink href="/projects">Projects</HeaderLink></li>
-          <li class="pt-2 border-t border-border-code/40">
+      <svg
+        class="w-4 h-4"
+        viewBox="0 0 16 16"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        aria-hidden="true"
+      >
+        <path d="M2 5h12M2 11h12" />
+      </svg>
+      <span>Menu</span>
+    </button>
+
+    <div
+      id="mobile-menu"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Menu navigasi"
+      hidden
+      class="hidden fixed inset-0 z-50"
+    >
+      <div
+        id="mobile-menu-backdrop"
+        class="fixed inset-0 bg-[#111915]/70"
+        aria-hidden="true"
+      ></div>
+
+      <div class="relative z-10 w-[82%] max-w-xs h-full bg-bg-body border-r border-rule flex flex-col justify-between p-6">
+        <div>
+          <div class="flex items-center justify-between pb-4 border-b border-rule">
+            <span class="font-mono text-xs text-text-muted">faqihyugos.com</span>
+            <button
+              id="mobile-menu-close"
+              type="button"
+              aria-label="Tutup menu navigasi"
+              class="min-h-[44px] min-w-[44px] inline-flex items-center justify-center border border-rule text-text-heading hover:border-text-heading font-mono text-xs"
+            >
+              Tutup
+            </button>
+          </div>
+
+          <nav aria-label="Navigasi mobile" class="mt-6">
+            <ul class="unset flex flex-col divide-y divide-rule border-b border-rule">
+              <li>
+                <a
+                  href="/"
+                  class="unset min-h-[48px] flex items-center justify-between text-base font-semibold text-text-heading hover:text-accent"
+                >
+                  <span>Beranda</span>
+                  <span class="font-mono text-xs text-accent">01</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  href="/blog"
+                  class="unset min-h-[48px] flex items-center justify-between text-base font-semibold text-text-heading hover:text-accent"
+                >
+                  <span>Blog</span>
+                  <span class="font-mono text-xs text-accent">02</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  href="/projects"
+                  class="unset min-h-[48px] flex items-center justify-between text-base font-semibold text-text-heading hover:text-accent"
+                >
+                  <span>Proyek</span>
+                  <span class="font-mono text-xs text-accent">03</span>
+                </a>
+              </li>
+            </ul>
+          </nav>
+
+          <div class="mt-6 flex flex-col gap-2 font-mono text-xs">
             <a
               href={CV_URL}
               target="_blank"
               rel="noopener noreferrer"
-              class="unset hover:text-primary-blue inline-flex items-center gap-2 text-sm text-primary-blue"
+              class="unset min-h-[44px] px-4 flex items-center justify-between bg-[#111915] text-[#F4F1EA] dark:bg-[#F4F1EA] dark:text-[#111915] font-semibold"
             >
-              <i class="fa-solid fa-file-pdf" aria-hidden="true"></i>
-              <span>CV / Resume</span>
-              <i class="fa-solid fa-up-right-from-square text-xs" aria-hidden="true"></i>
+              <span>Buka CV Resmi</span>
+              <span>PDF</span>
             </a>
-          </li>
-        </ul>
+            <a
+              href="https://www.linkedin.com/in/faqihyugos"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="unset min-h-[44px] px-4 flex items-center justify-between border border-rule text-text-heading hover:border-text-heading"
+            >
+              <span>LinkedIn</span>
+              <span class="text-text-muted">Profil</span>
+            </a>
+            <a
+              href="https://github.com/faqihyugos"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="unset min-h-[44px] px-4 flex items-center justify-between border border-rule text-text-heading hover:border-text-heading"
+            >
+              <span>GitHub</span>
+              <span class="text-text-muted">Kode</span>
+            </a>
+          </div>
+        </div>
+
+        <p class="font-mono text-xs text-text-muted pt-4 border-t border-rule">
+          Faqih Yugo Susilo
+        </p>
       </div>
-    </section>
-  </nav>
+    </div>
+  </div>
 </Fragment>
 
 <script>
-  // @ts-nocheck
-  document.querySelector("#mobile-menu-open").addEventListener("click", () => {
-    const menuElem = document.querySelector("#mobile-menu");
-    menuElem.classList.remove("hide-menu");
-    menuElem.classList.add("show-menu");
-    document.body.style.overflow = "hidden";
-  });
+  const openBtn = document.querySelector<HTMLButtonElement>("#mobile-menu-open");
+  const closeBtn = document.querySelector<HTMLButtonElement>("#mobile-menu-close");
+  const menu = document.querySelector<HTMLElement>("#mobile-menu");
+  const backdrop = document.querySelector<HTMLElement>("#mobile-menu-backdrop");
 
-  document.querySelector("#mobile-menu-close").addEventListener("click", () => {
-    const menuElem = document.querySelector("#mobile-menu");
-    menuElem.classList.remove("show-menu");
-    menuElem.classList.add("hide-menu");
-    document.body.style.overflow = "auto";
+  const openMenu = () => {
+    if (!menu || !openBtn) return;
+    menu.hidden = false;
+    menu.classList.remove("hidden");
+    menu.classList.add("flex");
+    openBtn.setAttribute("aria-expanded", "true");
+    document.body.style.overflow = "hidden";
+    closeBtn?.focus();
+  };
+
+  const closeMenu = () => {
+    if (!menu || !openBtn) return;
+    menu.hidden = true;
+    menu.classList.add("hidden");
+    menu.classList.remove("flex");
+    openBtn.setAttribute("aria-expanded", "false");
+    document.body.style.overflow = "";
+    openBtn.focus();
+  };
+
+  openBtn?.addEventListener("click", openMenu);
+  closeBtn?.addEventListener("click", closeMenu);
+  backdrop?.addEventListener("click", closeMenu);
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && menu && !menu.hidden) {
+      closeMenu();
+    }
   });
 </script>
-
-<style>
-  .hide-menu {
-    transform: translateX(-100%);
-  }
-  .show-menu {
-    transform: translateX(0%);
-  }
-</style>

@@ -1,4 +1,10 @@
 ---
+import { readAll } from "../lib/markdoc/read";
+import { blog } from "../lib/markdoc/frontmatter.schema";
+
+const CV_URL =
+  "https://resmume.com/resume/ZmFxaWh5dWdvc0BnbWFpbC5jb206MjcxNzU=/";
+
 const certifications = [
   {
     title: "Meta - Version Control",
@@ -7,7 +13,6 @@ const certifications = [
     url: "https://www.coursera.org/account/accomplishments/certificate/SJQKI17ISIGD",
     description:
       "Git, pengelolaan repositori kode, alur kerja kolaboratif tim, branch management, dan command line tooling.",
-    badge: "fa-brands fa-git-alt",
   },
   {
     title: "Meta - Django Web Framework",
@@ -16,126 +21,235 @@ const certifications = [
     url: "https://www.coursera.org/account/accomplishments/certificate/JYQKM58ASSSC",
     description:
       "Pengembangan web server modern, arsitektur data modeling relasional, view routing, dan penerapan keamanan web.",
-    badge: "fa-brands fa-python",
   },
   {
     title: "Spec Driven Development using OpenAPI Spec",
     issuer: "Dicoding Indonesia",
-    period: "Issued 2024",
+    period: "2024",
     url: null,
     description:
       "Perancangan kontrak API berstandar OpenAPI sebelum implementasi backend untuk menjaga konsistensi integrasi lintas platform.",
-    badge: "fa-solid fa-file-code",
   },
 ];
 
-const education = [
-  {
-    institution: "STMIK JAKARTA STI&K",
-    degree: "Strata-1 (S1) Sistem Informasi",
-    gpa: "IPK: 3.50 / 4.00",
-    location: "Jakarta, Indonesia",
-    description:
-      "Fokus pada Rekayasa Perangkat Lunak, Manajemen Basis Data, dan Arsitektur Sistem Informasi Enterprise.",
-  },
-];
+const education = {
+  institution: "STMIK JAKARTA STI&K",
+  degree: "Strata-1 (S1) Sistem Informasi",
+  gpa: "IPK 3.50 / 4.00",
+  location: "Jakarta, Indonesia",
+  description:
+    "Fokus pada Rekayasa Perangkat Lunak, Manajemen Basis Data, dan Arsitektur Sistem Informasi Enterprise.",
+};
+
+const allPosts = await readAll({
+  directory: "blog",
+  frontmatterSchema: blog,
+});
+
+const recentPosts = allPosts
+  .filter((p) => p.frontmatter.draft !== true)
+  .sort(
+    (a, b) =>
+      new Date(b.frontmatter.date).valueOf() -
+      new Date(a.frontmatter.date).valueOf()
+  )
+  .slice(0, 4);
 ---
 
-<div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-  {/* Sertifikasi */}
-  <section class="p-5 sm:p-6 rounded-xl border border-border-code/80 bg-bg-body shadow-sm flex flex-col justify-between">
-    <div>
-      <div class="flex items-center justify-between mb-4">
-        <h3 class="text-xl font-bold text-text-heading">Sertifikasi Resmi</h3>
-        <i class="fa-solid fa-certificate text-primary-blue text-sm"></i>
+<section aria-labelledby="archive-heading" class="pt-14 sm:pt-18">
+  {/* Top Folio Bar */}
+  <div class="folio-bar">
+    <span class="text-text-muted">Kredensial &amp; Tulisan / Arsip Terbaru</span>
+    <span class="text-accent font-semibold">06 / 06</span>
+  </div>
+
+  <div class="mt-8">
+    <h2
+      id="archive-heading"
+      class="font-heading font-bold text-text-heading tracking-[-0.025em] leading-[1.12]"
+      style="font-size: clamp(1.625rem, 3vw, 2.25rem);"
+    >
+      Kredensial resmi dan <em class="editorial-em text-accent">catatan teknis</em>{" "}
+      terbaru.
+    </h2>
+  </div>
+
+  {/* 2-Column Editorial Grid: Left (Credentials + Education), Right (Latest Articles) */}
+  <div class="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-0 border-t border-rule pt-8">
+    {/* Left Column: Education & Certifications */}
+    <div class="lg:col-span-6 lg:pr-10 lg:border-r lg:border-rule space-y-8">
+      <div>
+        <div class="flex items-baseline justify-between gap-2 pb-2 border-b border-rule">
+          <h3 class="font-mono text-xs font-semibold text-accent">
+            Pendidikan Formal
+          </h3>
+          <span class="font-mono text-xs font-semibold text-text-heading">
+            {education.gpa}
+          </span>
+        </div>
+
+        <div class="mt-4 bg-surface border border-rule p-5">
+          <p class="text-base font-bold text-text-heading">
+            {education.institution}
+          </p>
+          <p class="text-sm font-medium text-text-body mt-0.5">
+            {education.degree} · {education.location}
+          </p>
+          <p class="text-sm text-text-muted mt-2 leading-relaxed">
+            {education.description}
+          </p>
+        </div>
       </div>
 
-      <div class="space-y-3.5">
-        {certifications.map((cert) => (
-          <div class="p-3.5 rounded-lg bg-bg-code/20 border border-border-code/60">
-            <div class="flex items-start gap-2.5">
-              <div class="w-8 h-8 rounded-lg bg-primary-blue/15 text-primary-blue flex items-center justify-center flex-shrink-0 text-xs">
-                <i class={cert.badge}></i>
-              </div>
-              <div class="flex-1">
-                <div class="flex items-start justify-between gap-1">
-                  <h4 class="text-sm font-bold text-text-heading leading-tight">
+      <div>
+        <div class="flex items-baseline justify-between gap-2 pb-2 border-b border-rule">
+          <h3 class="font-mono text-xs font-semibold text-accent">
+            Sertifikasi Resmi
+          </h3>
+          <span class="font-mono text-xs text-text-muted">
+            {certifications.length} Kredensial
+          </span>
+        </div>
+
+        <ul class="divide-y divide-rule border-b border-rule">
+          {
+            certifications.map((cert) => (
+              <li class="py-4">
+                <div class="flex items-baseline justify-between gap-3">
+                  <p class="text-sm sm:text-base font-bold text-text-heading">
                     {cert.title}
-                  </h4>
+                  </p>
                   {cert.url && (
                     <a
                       href={cert.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      class="unset text-primary-blue hover:underline text-[11px] font-medium flex items-center gap-1 flex-shrink-0"
-                      title="Verifikasi Sertifikat"
+                      class="unset min-h-[44px] inline-flex items-center font-mono text-xs text-accent font-semibold underline underline-offset-4 hover:text-text-heading flex-shrink-0"
                     >
-                      <span>Lihat</span>
-                      <i class="fa-solid fa-up-right-from-square text-[9px]"></i>
+                      Verifikasi
                     </a>
                   )}
                 </div>
-                <p class="text-xs text-primary-blue font-medium mt-0.5">
-                  {cert.issuer} • <span class="text-text-muted">{cert.period}</span>
+                <p class="font-mono text-xs text-text-muted mt-0.5">
+                  {cert.issuer} · {cert.period}
                 </p>
-                <p class="text-xs text-text-body mt-1.5 leading-relaxed">
+                <p class="text-sm text-text-body mt-1.5 leading-relaxed">
                   {cert.description}
                 </p>
-              </div>
-            </div>
-          </div>
-        ))}
+              </li>
+            ))
+          }
+        </ul>
       </div>
     </div>
-  </section>
 
-  {/* Pendidikan */}
-  <section class="p-5 sm:p-6 rounded-xl border border-border-code/80 bg-bg-body shadow-sm flex flex-col justify-between">
-    <div>
-      <div class="flex items-center justify-between mb-4">
-        <h3 class="text-xl font-bold text-text-heading">Pendidikan</h3>
-        <i class="fa-solid fa-graduation-cap text-primary-blue text-sm"></i>
-      </div>
-
-      <div class="space-y-4">
-        {education.map((edu) => (
-          <div class="p-4 rounded-lg bg-bg-code/20 border border-border-code/60">
-            <div class="flex items-start gap-3">
-              <div class="w-9 h-9 rounded-lg bg-primary-blue/15 text-primary-blue flex items-center justify-center flex-shrink-0 text-sm">
-                <i class="fa-solid fa-building-columns"></i>
-              </div>
-              <div class="flex-1">
-                <div class="flex items-baseline justify-between gap-2">
-                  <h4 class="text-base font-bold text-text-heading leading-tight">
-                    {edu.institution}
-                  </h4>
-                  <span class="text-xs font-mono font-semibold text-primary-blue bg-primary-blue/10 px-2 py-0.5 rounded border border-primary-blue/20">
-                    {edu.gpa}
-                  </span>
-                </div>
-                <p class="text-xs font-semibold text-text-body mt-1">
-                  {edu.degree}
-                </p>
-                <p class="text-[11px] text-text-muted mt-0.5">
-                  {edu.location}
-                </p>
-                <p class="text-xs text-text-body mt-2 leading-relaxed">
-                  {edu.description}
-                </p>
-              </div>
-            </div>
-          </div>
-        ))}
-
-        <div class="p-3.5 rounded-lg border border-dashed border-border-code/80 text-xs text-text-muted space-y-1">
-          <p class="font-medium text-text-body">
-            Komitmen Pembelajaran Berkelanjutan
-          </p>
-          <p class="leading-relaxed">
-            Terus memperbarui keahlian di bidang kecerdasan buatan terapan, arsitektur backend berkinerja tinggi, dan otomatisasi infrastruktur cloud.
-          </p>
+    {/* Right Column: Latest Technical Writing */}
+    <div class="lg:col-span-6 lg:pl-10 flex flex-col justify-between">
+      <div>
+        <div class="flex items-baseline justify-between gap-2 pb-2 border-b border-rule">
+          <h3 class="font-mono text-xs font-semibold text-accent">
+            Artikel &amp; Catatan Teknis
+          </h3>
+          <a
+            href="/blog"
+            class="unset min-h-[44px] inline-flex items-center font-mono text-xs font-semibold text-text-heading hover:text-accent underline underline-offset-4"
+          >
+            Semua Artikel
+          </a>
         </div>
+
+        {
+          recentPosts.length === 0 ? (
+            <p class="py-6 text-sm text-text-muted">
+              Belum ada artikel yang dipublikasikan.
+            </p>
+          ) : (
+            <ul class="divide-y divide-rule border-b border-rule">
+              {recentPosts.map((post) => {
+                const formattedDate = new Date(
+                  post.frontmatter.date
+                ).toLocaleDateString("id-ID", {
+                  year: "numeric",
+                  month: "short",
+                  day: "numeric",
+                });
+                const isExternal = post.frontmatter.external;
+                const targetUrl = isExternal
+                  ? post.frontmatter.url
+                  : `/blog/${post.slug}`;
+
+                return (
+                  <li class="py-4">
+                    <time
+                      class="block font-mono text-xs text-text-muted"
+                      datetime={post.frontmatter.date.toISOString()}
+                    >
+                      {formattedDate}
+                    </time>
+                    <a
+                      href={targetUrl}
+                      target={isExternal ? "_blank" : undefined}
+                      rel={isExternal ? "noopener noreferrer" : undefined}
+                      class="unset block mt-1 text-base font-bold text-text-heading hover:text-accent leading-snug transition-colors"
+                    >
+                      {post.frontmatter.title}
+                    </a>
+                    {post.frontmatter.description && (
+                      <p class="mt-1.5 text-sm text-text-muted line-clamp-2 leading-relaxed">
+                        {post.frontmatter.description}
+                      </p>
+                    )}
+                  </li>
+                );
+              })}
+            </ul>
+          )
+        }
       </div>
     </div>
-  </section>
-</div>
+  </div>
+
+  {/* Closing Full-Width Deep Forest Ink Band (Slide 6 Discussion / Contact Strip) */}
+  <div class="mt-12 bg-[#111915] dark:bg-[#18231D] text-[#F4F1EA] border border-[#2A352F] p-6 sm:p-8 lg:p-10">
+    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+      <div class="max-w-2xl">
+        <p class="font-mono text-xs text-[#F06449] font-semibold">
+          Diskusi &amp; Kolaborasi Teknis
+        </p>
+        <p class="mt-2 text-lg sm:text-xl font-bold text-[#F4F1EA] leading-snug">
+          Sedang membangun sistem backend enterprise, pipeline AI berbasis RAG,
+          atau otomasi DevSecOps di tim Anda?
+        </p>
+        <p class="mt-2 text-sm text-[#B5C0BA] leading-relaxed">
+          Kirim pesan langsung melalui email atau LinkedIn untuk diskusi
+          arsitektur maupun peluang kolaborasi.
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-3 flex-shrink-0">
+        <a
+          href="mailto:faqihyugos@gmail.com"
+          class="unset min-h-[44px] px-5 inline-flex items-center justify-center bg-[#F06449] text-[#111915] hover:bg-[#F4F1EA] font-semibold text-sm transition-colors"
+        >
+          Kirim Email
+        </a>
+        <a
+          href="https://www.linkedin.com/in/faqihyugos/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="unset min-h-[44px] px-4 inline-flex items-center justify-center border border-[#2A352F] bg-[#18231D] dark:bg-[#111915] text-[#F4F1EA] hover:border-[#F06449] font-medium text-sm transition-colors"
+        >
+          LinkedIn
+        </a>
+        <a
+          href={CV_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="unset min-h-[44px] px-4 inline-flex items-center justify-center border border-[#2A352F] bg-[#18231D] dark:bg-[#111915] text-[#F4F1EA] hover:border-[#F06449] font-medium text-sm transition-colors"
+        >
+          Buka CV
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
