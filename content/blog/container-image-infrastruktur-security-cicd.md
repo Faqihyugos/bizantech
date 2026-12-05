@@ -1,5 +1,5 @@
 ---
-external: true
+external: false
 draft: false
 title: "Container, Image, dan Infrastruktur Security di CI/CD Pipeline"
 description: "Menutup tiga titik buta lapisan artefak (base image lawas, kebocoran layer Docker, dan salah konfigurasi IaC) dengan Trivy, gerbang CI sebelum registry, serta manajemen CVE berbasis SBOM CycloneDX."
