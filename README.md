@@ -1,48 +1,100 @@
-# Blogster bubblegum
+# faqihyugos.com
 
-![id-ahmadrosid-com](./id-ahmadrosid-com.png)
+Website portfolio personal, Curriculum Vitae, dan blog catatan teknis milik **Faqih Yugo Susilo** (Full-Stack Engineer). Dibangun sebagai situs statis menggunakan [Astro](https://astro.build), [Tailwind CSS](https://tailwindcss.com), dan [Markdoc](https://markdoc.dev).
 
-[Demo](https://id.ahmadrosid.com).
+- Situs web: [faqihyugos.com](https://faqihyugos.com)
+- LinkedIn: [linkedin.com/in/faqihyugos](https://www.linkedin.com/in/faqihyugos)
+- GitHub: [github.com/faqihyugos](https://github.com/faqihyugos)
+- RSS Feed: `/rss.xml`
 
-## Bubblegum Template
+---
 
-A beautiful, performant and accessible theme built with [Tailwind](https://tailwindcss.com).
+## Sistem Desain: Swiss Technical Editorial
 
-- **Fast**. Fast by default. Astro websites are engineered to be fast and load before you could blink, even when not cached.
-- **Dark mode**. All themes have light/dark mode built-in.
-- **Mobile first**. Responsive and loads fast in all devices.
-- **Accessible**. A well thought out semantic and accessible content.
-- **Perfect lighthouse score.** 100 across the board.
-- **Easy content authoring**. Author content using markdown (`.md`) from your code editor or directly in GitHub.
-- **Extended markdown with [Markdoc](https://markdoc.dev).** Type-safe custom components like YouTube embed, Twitter embed (or anything you want really) in your markdown (`.md`) files.
-- **RSS feed**. Your blog has an RSS feed setup that can be accessed at `/rss.xml`.
-- **SEO**. All pages are setup with all the SEO you might need.
+Seluruh tampilan website menyelaraskan identitas visual yang sama dengan seri publikasi teknis LinkedIn:
 
-## How do I add content?
+- **Palet Warna (2 Core + 1 Accent)**:
+  - Warm Archival Paper (`#F4F1EA`) dan Warm Paper Tint (`#EAE5D9`) untuk mode kertas terang.
+  - Deep Forest Ink (`#111915`) dan Dark Forest Panel (`#18231D`) untuk cover, blok kode, dan mode gelap.
+  - Signal Vermilion (`#B83224`) dan Bright Vermilion (`#F06449`) sebagai aksen penanda folio, tautan, dan sorotan utama.
+- **Tipografi**:
+  - `IBM Plex Sans` untuk judul, subjudul, dan teks isi.
+  - `Newsreader Italic` khusus untuk satu frasa penekanan pada headline utama.
+  - `IBM Plex Mono` untuk nomor folio, tanggal, metadata, perintah CLI, dan blok kode.
+- **Prinsip Komposisi**: garis hairline tipis, ritme latar gelap-terang bergantian, nol gradien generik, nol `box-shadow`, target sentuh minimum `44px`, dan navigasi penuh dengan keyboard.
 
-All the content is written in markdown (.md) and grouped as `blog` or `projects` in the `content` directory. All the default markdown syntax will work. You also have a few example custom markdown elements like _YouTube embed_, _Twitter embed_, etc. You can create your own custom components too in two easy steps.
+---
 
-1. Add a markdoc config. Check out the markdoc config in [src/lib/markdoc/config.ts](src/lib/markdoc/config.ts) to learn how to add custom components.
-2. Add a component to render your custom component. Check out the Renderer in [src/components/Renderer.astro](src/components/Renderer.astro).
+## Struktur Proyek
 
-## How do I make it my blog?
+```text
+.
+├── content/
+│   ├── blog/           # Artikel Markdoc (.md)
+│   └── projects/       # Daftar proyek & repositori (.md)
+├── public/
+│   └── images/         # Aset gambar lokal (artikel & OG)
+├── src/
+│   ├── components/     # Komponen editorial (Hero, Experience, Projects, Nav, CodeBlock)
+│   ├── layouts/        # PageLayout, ContentLayout, GoogleFont, ThemeScript
+│   ├── lib/
+│   │   ├── blog.ts     # Filter publikasi draft & penjadwalan tanggal WIB
+│   │   └── markdoc/    # Skema frontmatter Zod & parser Markdoc
+│   ├── pages/          # index.astro, blog.astro, blog/[slug].astro, projects.astro, rss.xml.ts
+│   ├── styles/         # global.css (token warna & aturan Swiss Editorial)
+│   └── config.ts       # Metadata situs
+├── astro.config.mjs
+└── tailwind.config.cjs
+```
 
-Easy.
+---
 
-- All content is static and everything is straight forward. Change whatever you need to change.
-- Delete or update the content in `content/{content-group}`. `content-group` could be `blog`, `projects` or `anything`.
-- (Optional) If you need more content types like _Notes_, just create a new dir in `content` and add a new frontmatter validator like [src/lib/markdoc/blog/frontmatter](src/lib/markdoc/blog/frontmatter).
+## Alur Menulis & Menjadwalkan Artikel
 
-## How do I deploy?
+Tambahkan file `.md` baru di `content/blog/` dengan frontmatter berikut:
 
-`yarn build` will generate a static website in `dist` dir. You can host it with any static hosting. If you need a recommendation, check out [Netlify](netlify.com).
+```yaml
+---
+external: false
+draft: true
+title: "Judul Artikel"
+description: "Ringkasan singkat isi artikel."
+date: 2026-12-08
+ogImagePath: "/images/blog/nama-folder/cover.png"
+---
+```
 
-## Credit
+### Aturan Publikasi (`src/lib/blog.ts`)
 
-Thanks to other templates that inspired this theme.
+Helper `isPublishedPost` menyaring artikel pada `/blog`, halaman detail artikel, daftar artikel terbaru di beranda, dan `/rss.xml`:
 
-- [Official Astro Blog template](https://github.com/withastro/astro/tree/main/examples/blog)
+1. Artikel dengan `draft: true` tidak akan ikut terbit saat build.
+2. Artikel dengan `draft: false` hanya akan terbit apabila `date` kurang dari atau sama dengan tanggal berjalan pada zona waktu **WIB (`Asia/Jakarta`)**.
 
-## License
+Untuk menerbitkan artikel terjadwal, ubah `draft: false` lalu jalankan build atau push perubahan ke branch `main`.
 
-MIT © [Dinesh Pandiyan](https://github.com/flexdinesh)
+---
+
+## Menjalankan di Lokal
+
+Prasyarat: Node.js 18+ dan npm.
+
+```bash
+# 1. Instal dependensi
+npm install
+
+# 2. Jalankan server pengembangan (http://localhost:3000)
+npm run dev
+
+# 3. Bangun output statis ke direktori dist/
+npm run build
+
+# 4. Pratinjau hasil build produksi
+npm run preview
+```
+
+---
+
+## Lisensi
+
+Kode sumber situs personal ini tersedia di bawah lisensi MIT. Konten tulisan, catatan teknis, dan visual editorial merupakan karya Faqih Yugo Susilo.

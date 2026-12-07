@@ -1,6 +1,6 @@
 ---
 external: false
-draft: true
+draft: false
 title: "GitOps dan Runtime Hardening di Kubernetes (K3s)"
 description: "Menjaga cluster produksi tetap terkunci lewat pola Pull GitOps ArgoCD, empat kunci Kubernetes securityContext, isolasi jaringan default-deny NetworkPolicy, dan kebersihan pengelolaan secret."
 date: 2026-12-06
