@@ -1,6 +1,6 @@
 # faqihyugos.com
 
-Website portfolio personal, Curriculum Vitae, dan blog catatan teknis milik **Faqih Yugo Susilo** (Full-Stack Engineer). Dibangun sebagai situs statis menggunakan [Astro](https://astro.build), [Tailwind CSS](https://tailwindcss.com), dan [Markdoc](https://markdoc.dev).
+Website portfolio personal, Curriculum Vitae, dan blog catatan teknis milik **Faqih Yugo Susilo** (DevSecOps Engineer). Dibangun sebagai situs statis menggunakan [Astro](https://astro.build), [Tailwind CSS](https://tailwindcss.com), dan [Markdoc](https://markdoc.dev).
 
 - Situs web: [faqihyugos.com](https://faqihyugos.com)
 - LinkedIn: [linkedin.com/in/faqihyugos](https://www.linkedin.com/in/faqihyugos)

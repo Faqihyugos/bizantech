@@ -1,50 +1,49 @@
 ---
-const CV_URL =
-  "https://resmume.com/resume/ZmFxaWh5dWdvc0BnbWFpbC5jb206MjcxNzU=/";
+import { CV_URL } from "../config";
 
 const cvProjects = [
   {
     index: "01",
-    title: "ChatBot Aduan Berbasis AI (KPK RI)",
-    category: "AI & Data Engineering",
-    period: "Februari 2025 - Sekarang",
+    title: "End-to-End Enterprise DevSecOps & GitOps Pipeline (Golang)",
+    category: "DevSecOps & GitOps",
+    period: "Proyek Portofolio DevSecOps",
     description:
-      "Pengembangan chatbot aduan menggunakan Python, arsitektur RAG, vector store Qdrant, dan LLM Studio. Mengonfigurasi engine vLLM di server GPU dengan model Qwen 3.8 dan Gemma 4 untuk otomatisasi penanganan aduan publik.",
-    tech: ["Python", "RAG", "Qdrant", "vLLM", "LLM Studio", "Docker"],
-    scope: "Enterprise AI",
-    externalUrl: null,
-  },
-  {
-    index: "02",
-    title: "Implementasi CI/CD & Multi-Node K3s Lokal",
-    category: "DevOps & Cloud Architecture",
-    period: "Lab Mandiri / Local Track",
-    description:
-      "Membangun arsitektur otomasi CI/CD dan GitOps end-to-end lokal di laptop tanpa cloud: provisioning K3s via Terraform, custom Jenkins CI container dengan Trivy scanner, reconciler ArgoCD GitOps, dan Envoy Gateway API.",
-    tech: ["Kubernetes (K3s)", "Terraform", "Jenkins", "ArgoCD", "Envoy Gateway", "Trivy"],
-    scope: "Hands-on Lab",
+      "Memisahkan repositori kode aplikasi (backend-golang), logika CI terpusat (Jenkins Shared Library Groovy), dan manifest deklaratif Kubernetes (gitops). Dilengkapi security gate Aqua Trivy (trivy fs dan trivy image) yang memblokir celah High/Critical, Dockerfile multi-stage non-root tanpa baked secrets, serta sinkronisasi ArgoCD dan Kustomize.",
+    tech: ["Jenkins Shared Library", "Aqua Trivy", "Docker Hardening", "Kubernetes", "ArgoCD", "Kustomize"],
+    scope: "DevSecOps Lab",
     externalUrl: "https://academy.naipospos.cloud/#/learn/local",
     articleUrl: "/blog/arsitektur-cicd-kubernetes-lokal-k3s-jenkins-argocd",
     linkLabel: "Referensi Track",
   },
   {
-    index: "03",
-    title: "Sistem Pengelolaan Barang Bukti di Rupbasan KPK",
-    category: "Fullstack Web Application",
-    period: "Juli 2023 - Desember 2024",
+    index: "02",
+    title: "ChatBot Aduan AI & Infrastruktur vLLM On-Premises (KPK RI)",
+    category: "Applied AI & On-Premises",
+    period: "Februari 2025 - Desember 2026",
     description:
-      "Aplikasi pengelolaan barang bukti dengan arsitektur fullstack (Laravel, Blade, jQuery). Mengintegrasikan RESTful API pihak ketiga secara realtime serta melakukan optimasi query PostgreSQL yang meningkatkan performa sebesar 25%.",
-    tech: ["Laravel", "Blade", "jQuery", "PostgreSQL", "REST APIs"],
+      "Deployment server GPU vLLM secara terisolasi untuk menjalankan model Qwen 3.8 dan Gemma 4 demi menjaga kerahasiaan data internal, terhubung dengan sistem ChatBot Aduan berbasis Python, RAG, Qdrant, dan LLM Studio yang memangkas waktu pemrosesan sebesar 30%.",
+    tech: ["Python", "RAG", "Qdrant", "vLLM", "LLM Studio", "GPU On-Premises"],
+    scope: "Enterprise AI",
+    externalUrl: null,
+  },
+  {
+    index: "03",
+    title: "Encryption Gateway & Sistem Pengelolaan Barang Bukti (KPK RI)",
+    category: "Application Security & Backend",
+    period: "2022 - 2024",
+    description:
+      "Implementasi Encryption Gateway berbasis Laravel untuk melindungi pertukaran data sensitif antar aplikasi, API Gateway ELHKPN dengan kontrol akses, serta pengelolaan data aset Rupbasan KPK yang meningkatkan performa kueri PostgreSQL sebesar 25%.",
+    tech: ["Laravel", "Express.js", "Encryption Gateway", "PostgreSQL", "REST API"],
     scope: "Government System",
     externalUrl: null,
   },
   {
     index: "04",
     title: "MyGram REST API Service",
-    category: "Open Source Backend Service",
+    category: "Open Source Backend",
     period: "GitHub Repository",
     description:
-      "Layanan backend RESTful API untuk platform penyimpanan foto dan komentar. Dibangun menggunakan bahasa pemrograman Go (Golang), framework Gin, GORM, dan database PostgreSQL.",
+      "Layanan backend RESTful API untuk manajemen foto dan komentar menggunakan bahasa Go, Gin Framework, GORM, PostgreSQL, dan autentikasi JWT.",
     tech: ["Go (Golang)", "Gin Framework", "GORM", "PostgreSQL", "JWT Auth"],
     scope: "Open Source",
     externalUrl: "https://github.com/Faqihyugos/mygram-go",
@@ -69,11 +68,11 @@ const cvProjects = [
         class="font-heading font-bold text-[#F4F1EA] tracking-[-0.025em] leading-[1.1]"
         style="font-size: clamp(1.625rem, 3.2vw, 2.375rem);"
       >
-        Sistem produksi dan <em class="editorial-em text-[#F06449]">eksperimen</em>{" "}
-        infrastruktur.
+        Sistem produksi dan <em class="editorial-em text-[#F06449]">pipeline</em>{" "}
+        keamanan.
       </h2>
       <p class="mt-2 text-sm text-[#B5C0BA]">
-        Sistem enterprise institusional, arsitektur lab DevOps, dan repositori open source.
+        Arsitektur DevSecOps, sistem instansi on-premises, dan repositori open source.
       </p>
     </div>
 

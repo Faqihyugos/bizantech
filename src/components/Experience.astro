@@ -7,11 +7,11 @@ const experiences = [
     location: "Jakarta Selatan",
     type: "Tenaga Ahli",
     bullets: [
-      "Mengembangkan ChatBot Aduan berbasis AI menggunakan Python, RAG, Qdrant, dan LLM Studio untuk mengotomasi penanganan aduan.",
-      "Bekerja sama lintas divisi untuk integrasi fitur dan penyusunan dokumentasi teknis sistem.",
-      "Membuat dan mengonfigurasi setup vLLM di server GPU dengan model Qwen 3.8 dan Gemma 4.",
+      "Mengelola deployment dan konfigurasi infrastruktur vLLM pada server GPU on-premises untuk menjalankan model AI (Qwen 3.8 dan Gemma 4) secara terisolasi demi menjaga kerahasiaan data internal.",
+      "Mengembangkan sistem ChatBot Aduan berbasis AI menggunakan Python, RAG, Qdrant, dan LLM Studio dengan mengoptimalkan data pipeline sehingga memangkas waktu pemrosesan sebesar 30%.",
+      "Berkolaborasi lintas divisi teknis dalam integrasi fitur, pengujian sistem, serta penyusunan dokumentasi teknis standar.",
     ],
-    tech: ["Python", "RAG", "Qdrant", "LLM Studio", "vLLM", "GPU Server", "Docker"],
+    tech: ["Python", "RAG", "Qdrant", "LLM Studio", "vLLM", "GPU On-Premises", "Docker"],
   },
   {
     institution: "PT Optima Tech Indo",
@@ -20,9 +20,9 @@ const experiences = [
     location: "Remote",
     type: "Internship",
     bullets: [
-      "Mengembangkan API keuangan dengan menggunakan ASP.NET Core Web API, Entity Framework, dan PostgreSQL.",
-      "Membangun antarmuka manajemen pengguna berbasis Blazor dan komponen Syncfusion.",
-      "Mengoptimalkan struktur query untuk meningkatkan stabilitas API dan menurunkan tingkat kesalahan sebesar ±15%.",
+      "Mengembangkan layanan API keuangan yang aman menggunakan ASP.NET Core Web API, Entity Framework, dan PostgreSQL.",
+      "Mengoptimalkan struktur kueri database dan validasi endpoint sehingga meningkatkan stabilitas API dan menurunkan tingkat error produksi sebesar ±15%.",
+      "Membangun antarmuka manajemen pengguna berbasis Blazor dan Syncfusion dengan kontrol akses terstruktur.",
     ],
     tech: ["ASP.NET Core", "C#", "Entity Framework", "PostgreSQL", "Blazor", "Syncfusion"],
   },
@@ -33,10 +33,10 @@ const experiences = [
     location: "Penempatan KPK RI",
     type: "Tenaga Ahli",
     bullets: [
-      "Membuat pipeline migrasi data dengan Pentaho Data Integration yang berhasil mempercepat proses migrasi data sebesar ±30%.",
-      "Mengelola dan mengembangkan API gateway serta otomasi proses di server on-premises menggunakan n8n untuk aplikasi DB Protection BSSN.",
+      "Mengelola dan mengembangkan API Gateway serta otomasi proses pada server on-premises menggunakan n8n untuk integrasi dengan aplikasi DB Protection BSSN.",
+      "Merancang pipeline migrasi data menggunakan Pentaho yang mempercepat proses integrasi data sebesar ±30%.",
     ],
-    tech: ["Pentaho PDI", "n8n", "API Gateway", "BSSN DB Protection", "On-Premises Server"],
+    tech: ["Pentaho PDI", "n8n", "API Gateway", "DB Protection BSSN", "On-Premises Server"],
   },
   {
     institution: "PT Artha Kreasi Utama",
@@ -45,12 +45,11 @@ const experiences = [
     location: "Penempatan KPK RI",
     type: "Tenaga Ahli",
     bullets: [
-      "Mengembangkan rancangan wireframe dan modul aplikasi web Sinergi.",
-      "Membuat website master data dan dashboard pemeriksaan surat dinamis.",
-      "Mengimplementasikan gateway enkripsi keamanan data menggunakan framework Laravel.",
-      "Mengembangkan microsite API gateway ELHKPN berbasis Express.js.",
+      "Merancang dan mengimplementasikan Encryption Gateway menggunakan Laravel untuk melindungi pertukaran data sensitif antar aplikasi.",
+      "Mengembangkan microsite API Gateway ELHKPN menggunakan Express.js dengan penerapan kontrol lalu lintas dan validasi akses API.",
+      "Mengembangkan wireframe serta modul aplikasi web Sinergi, sistem master data, dan dashboard pemeriksaan surat internal.",
     ],
-    tech: ["Laravel", "Express.js", "PHP", "Node.js", "Gateway Enkripsi", "ELHKPN"],
+    tech: ["Laravel", "Express.js", "Encryption Gateway", "API Gateway", "ELHKPN"],
   },
   {
     institution: "PT Prima Hijau Lestari",
@@ -59,10 +58,10 @@ const experiences = [
     location: "Penempatan KPK RI",
     type: "Support Programmer",
     bullets: [
-      "Memelihara aplikasi internal dan backoffice berbasis Laravel dan PostgreSQL untuk mendukung operasional harian institusi.",
-      "Membangun antarmuka website untuk pencatatan dan pengelolaan data barang rampasan menggunakan Express.js.",
+      "Memelihara keandalan dan keamanan aplikasi internal dan backoffice berbasis Laravel dan PostgreSQL untuk mendukung operasional harian.",
+      "Membangun antarmuka web pengelolaan data barang rampasan menggunakan Express.js serta sistem keamanan data aset (Rupbasan KPK) yang meningkatkan performa kueri sebesar 25%.",
     ],
-    tech: ["Laravel", "PostgreSQL", "Express.js", "JavaScript"],
+    tech: ["Laravel", "PostgreSQL", "Express.js", "Keamanan Aset"],
   },
 ];
 ---
@@ -85,7 +84,7 @@ const experiences = [
         CV.
       </h2>
       <p class="mt-2 text-sm text-text-muted">
-        Kronologi peran rekayasa perangkat lunak dari 2022 hingga saat ini.
+        Kronologi peran pengembangan, integrasi, dan keamanan sistem sejak 2022.
       </p>
     </div>
     <span class="font-mono text-xs text-text-heading bg-surface border border-rule px-3 py-1.5 self-start sm:self-end">

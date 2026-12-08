@@ -1,8 +1,5 @@
 ---
-import { MY_NAME } from "../config";
-
-const CV_URL =
-  "https://resmume.com/resume/ZmFxaWh5dWdvc0BnbWFpbC5jb206MjcxNzU=/";
+import { MY_NAME, CV_URL } from "../config";
 ---
 
 <section
@@ -11,7 +8,7 @@ const CV_URL =
 >
   {/* Top Folio Bar */}
   <div class="folio-bar-dark">
-    <span class="text-[#B5C0BA]">{MY_NAME} / Full-Stack Engineer</span>
+    <span class="text-[#B5C0BA]">{MY_NAME} / DevSecOps Engineer</span>
     <span class="text-[#F06449] font-semibold">01 / 06</span>
   </div>
 
@@ -22,14 +19,15 @@ const CV_URL =
       class="font-heading font-bold text-[#F4F1EA] tracking-[-0.03em] leading-[1.08]"
       style="font-size: clamp(2rem, 5vw, 3.625rem);"
     >
-      Membangun sistem <em class="editorial-em text-[#F06449]">enterprise</em> dan
-      kecerdasan buatan terapan yang terukur.
+      Mengamankan jalur rilis <em class="editorial-em text-[#F06449]">dari kode</em>{" "}
+      hingga kluster produksi.
     </h1>
 
     <p class="mt-5 text-base sm:text-lg text-[#B5C0BA] leading-[1.55] max-w-2xl">
-      Full-Stack Engineer dengan pengalaman 4 tahun merancang aplikasi instansi,
-      integrasi API lintas sistem, dan arsitektur AI (RAG, Qdrant, vLLM) di
-      lingkungan pemerintahan.
+      DevSecOps Engineer dengan 4 tahun pengalaman Full-Stack di instansi
+      pemerintahan. Saya menggabungkan praktik Shift-Left Security, otomatisasi
+      CI/CD (Jenkins, Aqua Trivy), pengerasan kontainer, dan GitOps (Kubernetes,
+      ArgoCD) agar rilis berjalan cepat tanpa mengorbankan ketahanan sistem.
     </p>
   </div>
 
@@ -38,15 +36,15 @@ const CV_URL =
     <div class="lg:col-span-6 flex flex-col justify-between gap-6">
       <dl class="divide-y divide-[#2A352F] border-y border-[#2A352F] text-sm">
         <div class="py-2.5 grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-3">
-          <dt class="sm:col-span-4 font-mono text-xs text-[#B5C0BA]">Instansi</dt>
+          <dt class="sm:col-span-4 font-mono text-xs text-[#B5C0BA]">Fokus</dt>
           <dd class="sm:col-span-8 text-[#F4F1EA] font-medium">
-            Komisi Pemberantasan Korupsi (KPK RI)
+            Application Security &amp; Cloud-Native Automation
           </dd>
         </div>
         <div class="py-2.5 grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-3">
-          <dt class="sm:col-span-4 font-mono text-xs text-[#B5C0BA]">Pendidikan</dt>
+          <dt class="sm:col-span-4 font-mono text-xs text-[#B5C0BA]">Instansi</dt>
           <dd class="sm:col-span-8 text-[#F4F1EA]">
-            STMIK JAKARTA STI&K (S1 Sistem Informasi)
+            Komisi Pemberantasan Korupsi (KPK RI)
           </dd>
         </div>
         <div class="py-2.5 grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-3">
@@ -74,7 +72,7 @@ const CV_URL =
           rel="noopener noreferrer"
           class="unset min-h-[44px] px-5 inline-flex items-center justify-center bg-[#F06449] text-[#111915] hover:bg-[#F4F1EA] active:opacity-90 font-semibold text-sm transition-colors"
         >
-          Buka CV Resmi
+          Buka CV Resmi (PDF)
         </a>
         <a
           href="/projects"
@@ -86,15 +84,15 @@ const CV_URL =
           href="/blog"
           class="unset min-h-[44px] px-4 inline-flex items-center justify-center border border-[#2A352F] bg-[#18231D] dark:bg-[#111915] text-[#F4F1EA] hover:border-[#F06449] text-sm font-medium transition-colors"
         >
-          Baca Artikel
+          Baca Catatan Teknis
         </a>
       </div>
     </div>
 
-    {/* Custom Flat-Line Vector Architecture Diagram (Slide 1 Identity Motif) */}
+    {/* Custom Flat-Line Vector Architecture Diagram */}
     <div class="lg:col-span-6 bg-[#18231D] dark:bg-[#111915] border border-[#2A352F] p-4 sm:p-5">
       <div class="flex items-center justify-between pb-3 mb-4 border-b border-[#2A352F] font-mono text-[11px]">
-        <span class="text-[#B5C0BA]">Skema Arsitektur / Fokus Kerja</span>
+        <span class="text-[#B5C0BA]">Skema Alur Kerja / DevSecOps</span>
         <span class="text-[#F06449]">Production Stack</span>
       </div>
 
@@ -104,34 +102,34 @@ const CV_URL =
         height="226"
         class="w-full h-auto block"
         role="img"
-        aria-label="Diagram arsitektur tiga lapis: Aplikasi Web dan API (Laravel, ASP.NET Core, Express.js) terhubung ke lapisan AI dan Integrasi (Python RAG, Qdrant, vLLM, n8n), lalu ke lapisan Data dan Infrastruktur (PostgreSQL, Pentaho PDI, Docker dan K3s)."
+        aria-label="Diagram alur DevSecOps tiga lapis: Shift-Left dan CI Security Gate (Jenkins Shared Library, Aqua Trivy, STRIDE) terhubung ke Container Hardening dan GitOps (Docker Non-Root, ArgoCD, Kustomize, Kubernetes), lalu ke Backend Enterprise dan On-Premises Infrastructure (Laravel, ASP.NET Core, Python, vLLM GPU, Linux, PostgreSQL)."
       >
-        {/* Layer 1: Application & API */}
+        {/* Layer 1: Shift-Left & CI Security Gate */}
         <rect x="8" y="8" width="444" height="52" fill="none" stroke="#2A352F" stroke-width="1.25" />
-        <text x="20" y="27" fill="#B5C0BA" font-family="IBM Plex Mono, monospace" font-size="10">01 / APLIKASI &amp; API GATEWAY</text>
-        <text x="20" y="47" fill="#F4F1EA" font-family="IBM Plex Sans, sans-serif" font-size="13" font-weight="600">Laravel (PHP)  ·  ASP.NET Core (C#)  ·  Express.js</text>
+        <text x="20" y="27" fill="#B5C0BA" font-family="IBM Plex Mono, monospace" font-size="10">01 / SHIFT-LEFT &amp; CI SECURITY GATE</text>
+        <text x="20" y="47" fill="#F4F1EA" font-family="IBM Plex Sans, sans-serif" font-size="13" font-weight="600">Jenkins Shared Library  ·  Aqua Trivy  ·  STRIDE</text>
 
         {/* Vertical Connector 1 -> 2 */}
         <line x1="230" y1="60" x2="230" y2="82" stroke="#F06449" stroke-width="1.5" />
         <polyline points="225,77 230,83 235,77" fill="none" stroke="#F06449" stroke-width="1.5" />
 
-        {/* Layer 2: Applied AI & Automation (Highlighted with Bright Vermilion) */}
+        {/* Layer 2: Container Hardening & GitOps (Highlighted) */}
         <rect x="8" y="86" width="444" height="56" fill="#111915" stroke="#F06449" stroke-width="1.25" />
-        <text x="20" y="106" fill="#F06449" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600">02 / APPLIED AI &amp; AUTOMATION</text>
-        <text x="20" y="128" fill="#F4F1EA" font-family="IBM Plex Sans, sans-serif" font-size="13" font-weight="600">Python RAG  ·  Qdrant Vector DB  ·  vLLM (GPU)  ·  n8n</text>
+        <text x="20" y="106" fill="#F06449" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600">02 / CONTAINER HARDENING &amp; GITOPS</text>
+        <text x="20" y="128" fill="#F4F1EA" font-family="IBM Plex Sans, sans-serif" font-size="13" font-weight="600">Docker Multi-Stage Non-Root  ·  ArgoCD  ·  Kustomize</text>
 
         {/* Vertical Connector 2 -> 3 */}
         <line x1="230" y1="142" x2="230" y2="164" stroke="#B5C0BA" stroke-width="1.25" />
         <polyline points="225,159 230,165 235,159" fill="none" stroke="#B5C0BA" stroke-width="1.25" />
 
-        {/* Layer 3: Data & Infrastructure */}
+        {/* Layer 3: Backend & On-Premises */}
         <rect x="8" y="168" width="214" height="50" fill="none" stroke="#2A352F" stroke-width="1.25" />
-        <text x="20" y="187" fill="#B5C0BA" font-family="IBM Plex Mono, monospace" font-size="10">03A / DATA &amp; ETL</text>
-        <text x="20" y="206" fill="#F4F1EA" font-family="IBM Plex Sans, sans-serif" font-size="12.5" font-weight="600">PostgreSQL · Pentaho PDI</text>
+        <text x="20" y="187" fill="#B5C0BA" font-family="IBM Plex Mono, monospace" font-size="10">03A / BACKEND &amp; AI</text>
+        <text x="20" y="206" fill="#F4F1EA" font-family="IBM Plex Sans, sans-serif" font-size="12.5" font-weight="600">Laravel · .NET · Python · vLLM</text>
 
         <rect x="238" y="168" width="214" height="50" fill="none" stroke="#2A352F" stroke-width="1.25" />
-        <text x="250" y="187" fill="#B5C0BA" font-family="IBM Plex Mono, monospace" font-size="10">03B / DELIVERY &amp; SECOPS</text>
-        <text x="250" y="206" fill="#F4F1EA" font-family="IBM Plex Sans, sans-serif" font-size="12.5" font-weight="600">Docker · K3s · CI/CD · Trivy</text>
+        <text x="250" y="187" fill="#B5C0BA" font-family="IBM Plex Mono, monospace" font-size="10">03B / ON-PREMISES &amp; DATA</text>
+        <text x="250" y="206" fill="#F4F1EA" font-family="IBM Plex Sans, sans-serif" font-size="12.5" font-weight="600">Linux · K8s · PostgreSQL · n8n</text>
       </svg>
     </div>
   </div>

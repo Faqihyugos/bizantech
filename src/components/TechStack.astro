@@ -1,34 +1,64 @@
 ---
 const skillGroups = [
   {
+    code: "SC",
+    category: "Application Security & DevSecOps",
+    summary:
+      "Pemindaian secret, dependensi, dan image kontainer, pemodelan ancaman, serta pengamanan pertukaran data.",
+    items: [
+      "Aqua Trivy (Secret, SCA, Image)",
+      "OWASP Top 10 Mitigation",
+      "Threat Modeling (STRIDE)",
+      "Encryption Gateway",
+      "API Gateway Security",
+    ],
+  },
+  {
+    code: "CI",
+    category: "CI/CD & GitOps Automation",
+    summary:
+      "Pipeline otomatis dengan shared library terpusat dan deployment deklaratif ke Kubernetes.",
+    items: [
+      "Jenkins (Groovy Shared Library)",
+      "GitHub Actions",
+      "ArgoCD (App-of-Apps)",
+      "Kustomize",
+      "Terraform",
+      "Git",
+    ],
+  },
+  {
+    code: "IN",
+    category: "Container & On-Premises Infra",
+    summary:
+      "Pengerasan image kontainer, kluster Kubernetes, administrasi server Linux, dan server GPU terisolasi.",
+    items: [
+      "Docker (Multi-stage, Non-root, No Baked Secrets)",
+      "Kubernetes (KinD / K3s)",
+      "Linux On-Premises",
+      "GPU Server Deployment (vLLM)",
+    ],
+  },
+  {
     code: "BK",
-    category: "Backend & API",
-    summary: "Pengembangan layanan web, gateway enkripsi, dan RESTful API.",
-    items: ["Laravel (PHP)", ".NET Core (C#)", "Node.js (Express.js)", "Python", "Go (Gin, GORM)"],
+    category: "Backend & Antarmuka",
+    summary:
+      "Pengembangan layanan API, sistem backoffice instansi, dan antarmuka manajemen pengguna.",
+    items: [
+      "PHP (Laravel)",
+      ".NET Core (ASP.NET Core)",
+      "Node.js (Express.js)",
+      "Python",
+      "RESTful API",
+      "Blazor",
+    ],
   },
   {
-    code: "AI",
-    category: "AI & Data Engineering",
-    summary: "Pipeline pencarian semantik, inferensi GPU lokal, dan ETL data.",
-    items: ["RAG Architecture", "Qdrant Vector DB", "LLM Studio", "vLLM (GPU)", "Pentaho PDI"],
-  },
-  {
-    code: "FE",
-    category: "Frontend & Antarmuka",
-    summary: "Antarmuka manajemen backoffice dan dashboard operasional.",
-    items: ["Blade", "Vue.js", "jQuery", "Blazor", "Tailwind CSS"],
-  },
-  {
-    code: "DB",
-    category: "Basis Data",
-    summary: "Pemodelan relasional dan penyetelan performa kueri produksi.",
-    items: ["PostgreSQL (Optimasi Kueri)", "MySQL"],
-  },
-  {
-    code: "DO",
-    category: "DevOps & Otomasi",
-    summary: "Kontainerisasi, alur rilis terotomasi, dan pemindaian keamanan.",
-    items: ["Docker", "Git / GitHub", "CI/CD", "n8n Automation", "Syncfusion"],
+    code: "DA",
+    category: "Basis Data, Otomasi & AI",
+    summary:
+      "Penyetelan performa kueri relasional, migrasi data, otomasi alur kerja, dan pencarian semantik.",
+    items: ["PostgreSQL", "MySQL", "n8n", "Pentaho PDI", "RAG & Qdrant"],
   },
 ];
 ---
@@ -46,8 +76,8 @@ const skillGroups = [
       class="font-heading font-bold text-text-heading tracking-[-0.025em] leading-[1.12]"
       style="font-size: clamp(1.625rem, 3vw, 2.25rem);"
     >
-      Peta <em class="editorial-em text-accent">teknologi</em> yang digunakan di
-      produksi.
+      Perkakas dan <em class="editorial-em text-accent">teknologi</em> yang
+      dipakai di produksi.
     </h2>
     <p class="font-mono text-xs text-text-muted">
       5 Domain Utama / Sesuai CV

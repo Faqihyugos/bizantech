@@ -1,35 +1,34 @@
 ---
-const CV_URL =
-  "https://resmume.com/resume/ZmFxaWh5dWdvc0BnbWFpbC5jb206MjcxNzU=/";
+import { CV_URL } from "../config";
 
 const corePillars = [
   {
     index: "01",
-    title: "Aplikasi Enterprise & Pemerintahan",
+    title: "Application security dan Shift-Left CI/CD",
     description:
-      "Pengalaman 4 tahun membangun dan mengelola sistem enterprise di instansi pemerintah (KPK RI).",
-    meta: "Laravel / ASP.NET Core / PostgreSQL",
+      "Membangun gerbang pemeriksaan otomatis memakai Aqua Trivy (trivy fs dan trivy image), mitigasi OWASP Top 10, serta threat modeling STRIDE sejak tahap desain.",
+    meta: "Jenkins Shared Library / Aqua Trivy / OWASP Top 10",
   },
   {
     index: "02",
-    title: "Applied AI, RAG & LLM Studio",
+    title: "Pengerasan kontainer dan GitOps Kubernetes",
     description:
-      "Implementasi ChatBot Aduan berbasis RAG dengan Qdrant, serta konfigurasi vLLM di server GPU (Qwen 3.8, Gemma 4).",
-    meta: "Python / Qdrant / vLLM / GPU Server",
+      "Menerapkan Dockerfile multi-stage, eksekusi non-root tanpa kredensial statis, dan sinkronisasi deklaratif ke kluster melalui ArgoCD serta Kustomize.",
+    meta: "Docker Hardening / ArgoCD / Kustomize / Kubernetes",
   },
   {
     index: "03",
-    title: "Data Pipeline & Otomasi Sistem",
+    title: "Backend enterprise dan encryption gateway",
     description:
-      "Migrasi data menggunakan Pentaho PDI yang mempercepat proses sebesar 30%, serta otomasi n8n untuk integrasi API gateway.",
-    meta: "Pentaho PDI / n8n / API Gateway",
+      "Merancang API keuangan ASP.NET Core, encryption gateway Laravel untuk pertukaran data sensitif, API Gateway ELHKPN, dan integrasi DB Protection BSSN.",
+    meta: "Laravel / ASP.NET Core / Express.js / PostgreSQL",
   },
   {
     index: "04",
-    title: "Multi-Stack Backend & Keamanan Data",
+    title: "Infrastruktur GPU on-premises dan data pipeline",
     description:
-      "Perancangan API dan gateway enkripsi dengan ASP.NET Core, Laravel, Express.js, dan optimasi kueri PostgreSQL.",
-    meta: "REST API / Enkripsi / Docker",
+      "Mengelola server GPU vLLM secara terisolasi untuk model Qwen 3.8 dan Gemma 4, mengoptimalkan pipeline chatbot RAG (waktu proses turun 30%), dan migrasi data Pentaho (±30%).",
+    meta: "vLLM GPU / Python / RAG & Qdrant / Pentaho PDI",
   },
 ];
 ---
@@ -51,21 +50,23 @@ const corePillars = [
           class="font-heading font-bold text-text-heading tracking-[-0.025em] leading-[1.12]"
           style="font-size: clamp(1.75rem, 3.2vw, 2.375rem);"
         >
-          Empat tahun membangun sistem yang{" "}
-          <em class="editorial-em text-accent">andal</em> di lingkungan instansi.
+          Empat tahun membangun dan{" "}
+          <em class="editorial-em text-accent">mengamankan</em> sistem instansi.
         </h2>
 
         <p class="mt-5 text-base text-text-body leading-[1.6]">
-          Saya bekerja sebagai Full-Stack Engineer yang berfokus pada pengembangan,
-          optimasi, dan integrasi aplikasi enterprise di lingkungan pemerintahan.
+          Saya bekerja sebagai DevSecOps Engineer dengan latar belakang 4 tahun
+          sebagai Full-Stack Engineer di lingkungan instansi pemerintah (KPK RI
+          dan integrasi DB Protection BSSN).
         </p>
 
         <p class="mt-4 text-sm sm:text-base text-text-muted leading-[1.6]">
-          Keseharian teknis saya mencakup Laravel, ASP.NET Core, dan Python,
-          termasuk implementasi AI terapan menggunakan RAG, Qdrant, dan LLM
-          Studio. Optimalisasi pipeline chatbot yang saya bangun menurunkan waktu
-          pemrosesan sebesar 30%, berjalan di atas deployment Docker dengan
-          standar keamanan instansi.
+          Berangkat dari kebiasaan menulis backend menggunakan Laravel, ASP.NET
+          Core, Express.js, dan Python, saya terbiasa melihat celah keamanan
+          langsung dari sisi kode dan alur data. Pekerjaan saya berfokus
+          menjembatani tim Development, Operations, dan Security lewat
+          otomatisasi pipeline, pengerasan kontainer, dan pengelolaan server
+          on-premises.
         </p>
       </div>
 
@@ -77,7 +78,7 @@ const corePillars = [
           rel="noopener noreferrer"
           class="unset min-h-[44px] inline-flex items-center text-accent font-semibold underline underline-offset-4 hover:text-text-heading"
         >
-          Unduh Curriculum Vitae
+          Unduh CV (PDF)
         </a>
       </div>
     </div>
