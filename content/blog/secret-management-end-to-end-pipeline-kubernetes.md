@@ -1,6 +1,6 @@
 ---
 external: false
-draft: true
+draft: false
 title: "Secret Management End-to-End: Dari Laptop Developer ke Runtime Kubernetes"
 description: "Tiga jalur kebocoran kredensial paling umum, empat gerbang proteksi secret (gitleaks, Trivy, SOPS, External Secrets Operator), protokol darurat saat secret terpush ke Git, dan contoh manifest ExternalSecret."
 date: 2026-12-08
