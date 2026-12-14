@@ -1,6 +1,6 @@
 ---
 external: false
-draft: true
+draft: false
 title: "Threat Modeling Praktis untuk Developer: STRIDE, DFD, dan Sesi 30 Menit"
 description: "Mengapa SAST dan SCA tidak menangkap cacat desain seperti IDOR, cara memakai 4 pertanyaan Adam Shostack, matriks 6 kategori STRIDE, Data Flow Diagram dengan trust boundary, dan praktik sesi 30 menit saat sprint refinement."
 date: 2026-12-14
