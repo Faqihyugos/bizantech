@@ -1,6 +1,6 @@
 ---
 external: false
-draft: true
+draft: false
 title: "Software Supply Chain Security: Digest Pinning, Cosign, dan Admission Verify"
 description: "Menutup celah rantai pasok container setelah scan CI lewat Digest Pinning (@sha256), penandatanganan image Cosign (Sigstore), attestasi SBOM, dan verifikasi otomatis di gerbang cluster menggunakan Kyverno."
 date: 2026-12-12
