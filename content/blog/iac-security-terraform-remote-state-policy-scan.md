@@ -1,6 +1,6 @@
 ---
 external: false
-draft: true
+draft: false
 title: "Infrastructure as Code (IaC) Security untuk Terraform"
 description: "Tiga kesalahan fatal di repositori Terraform, empat kontrol wajib (encrypted remote state, trivy config, provider pinning, OIDC least-privilege), alur Pull Request aman, dan deteksi drift harian."
 date: 2026-12-10

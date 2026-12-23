@@ -1,6 +1,6 @@
 ---
 external: false
-draft: true
+draft: false
 title: "Linux Server dan Host Hardening untuk Node Container dan K3s"
 description: "Mengamankan host OS Linux di bawah container dan cluster K3s: menutup tiga celah umum VPS, empat pilar hardening, pemisahan port publik vs VPN/bastion, baseline SSH drop-in dan kernel sysctl, serta verifikasi Lynis."
 date: 2026-12-18

@@ -1,6 +1,6 @@
 ---
 external: false
-draft: true
+draft: false
 title: "Security Observability, Audit Log, dan Deteksi Anomali Runtime"
 description: "Penutup seri DevSecOps 10 bagian: perbedaan APM vs Security Observability, tiga pilar sinyal produksi (Gateway Logs, K8s Audit Logs, Falco eBPF), empat anomali runtime kritis, dan contoh konfigurasi falco_rules.local.yaml."
 date: 2026-12-20
